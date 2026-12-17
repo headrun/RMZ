@@ -1,0 +1,46 @@
+.DS_Store
+node_modules/
+.turbo/
+*.tsbuildinfo
+apps/mobile/*/.expo/
+apps/mobile/*/expo-env.d.ts
+apps/mobile/*/dist/
+apps/mobile/*/ios/
+apps/mobile/*/android/
+
+**/.next/
+**/coverage/
+**/.terraform/
+*.tfstate*
+
+# Local work and document exports
+/.local/
+/output/
+/outputs/
+/internal/
+
+# Environment secrets and signing material
+.env
+.env.*
+!.env.example
+!.env.*.example
+!.env.sample
+!.env.template
+!.env.*.template
+credentials.json
+*.pem
+*.key
+*.p8
+*.p12
+*.pfx
+*.mobileprovision
+*.jks
+*.keystore
+
+# Firebase and Google service credentials
+google-services.json
+GoogleService-Info.plist
+*-firebase-adminsdk-*.json
+serviceAccountKey.json
+service-account.json
+service-account-key.json

@@ -1,0 +1,17 @@
+{
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "channel": "front-office-dev"
+    },
+    "preview": {
+      "distribution": "internal",
+      "channel": "front-office-preview"
+    },
+    "production": {
+      "channel": "front-office-production",
+      "autoIncrement": true
+    }
+  }
+}

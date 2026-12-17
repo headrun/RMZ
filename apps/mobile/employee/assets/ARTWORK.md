@@ -1,0 +1,15 @@
+# Artwork
+
+Original illustrations for this fictional employee session, created with the built-in image generator. The campus photograph is illustrative. Runtime assets are sized locally for the app.
+
+## [ecoworld.jpg](ecoworld.jpg)
+
+Use case: photorealistic-natural. Asset for the background art of a premium employee campus pass, a very wide 2:1 borderless landscape photograph, no UI. An exquisite, cinematic low-angle architectural photograph of a luxurious contemporary Bengaluru business park office tower at blue hour. Anchor the building dramatically in the RIGHTMOST 52 percent only, the sleek curved prow of a huge glass office building rising into the top right. Flowing, softly curved horizontal ribbons of bright silver and sapphire blue glass wrap the office floors, precise vertical dark mullions, thin reflections of pink-tangerine dusk and a few warm golden interior ceiling lights, pockets of lush greenery on terraces, dark silhouettes of palms along the bottom right. Dynamic perspective looking up from below near the corner, tactile real-world texture, extremely detailed, rich contrast. The LEFT 45 percent is deliberately very dark smooth open midnight navy negative-space sky, very soft wisps of violet clouds and indigo glow toward the center-right where the architecture starts. Rich twilight cobalt blues, subtle lilac and peach glints, atmospheric and refined. No words, no people, no logo, no letters, no frames, no card shape, no captions, no UI. Fill the entire image edge to edge with the photograph.
+
+## [flat-white.png](flat-white.png)
+
+Use case: product-mockup. An isolated, cut-out photograph of a single beautiful ceramic caramel-tan latte cup filled with a flat white with a pristine white rosetta of microfoam on rich cinnamon crema. Camera looking down at 52° elevation, handle on the right, one matching dark warm caramel glazed saucer. Premium third-wave cafe, crisp creamy edges, detailed subtle ceramic texture, artful warm soft side lighting, a gentle highlight on the rim, photographed for a modern editorial. Intended to read at just 70px in an app. Center cup and matching saucer filling the square canvas, entirely visible with 4 percent clear margin on all sides. Transparent background, no surface no text no steam no coffee beans no spoon no decoration no other objects.
+
+## [priya.jpg](priya.jpg)
+
+Use case: photorealistic-natural. A square staff profile photograph for a fictional South Indian professional, Priya, about 32, warm medium brown complexion, dark brown eyes, shoulder length naturally wavy deep brown hair worn down, small gold stud earrings, a pale blue collar. She is looking at the camera with a genuinely kind natural smile. Cropped closely, head and top of shoulders, face centered for a round avatar crop, full hair outline visible. Neutral warm gray softly out of focus contemporary office background. Candid and relaxed, real subtle skin texture, softly lit by a window. Clean editorial portrait, realistic color. No text, badges, watermarks, borders or graphics.

@@ -1,0 +1,77 @@
+# A06 · W-13, W-12 · PRD 10, 12, 22, 42 · reception, then lobby manager
+appId: dev.rmzcampus.frontoffice
+env:
+  PILOT_APP: dev.rmzcampus.frontoffice
+  PILOT_TITLE: Front Office
+  COVER: Desk locked
+  DUTY_ACTION: Sign in
+  HANDOVER: End shift
+  WORK_UI: 'End shift|Arrivals|Parcels|New parcel|Receive a parcel|PILOTUNSAVED|Tower overview|Help desk|Assign repair|Pilot lamp check|headrun-pilot · headrun · .*'
+---
+- launchApp:
+    permissions:
+      all: deny
+- runFlow: shared/signed-out.yaml
+- runFlow:
+    file: shared/start-duty.yaml
+    label: Sign in privately as the Desk A receptionist
+- assertVisible: 'Reception'
+- assertVisible: 'headrun-pilot · headrun · desk-a'
+- assertVisible: 'Arrivals'
+- assertNotVisible: 'Tower overview|Help desk|Assign repair'
+- assertVisible: 'Reader unavailable\. Use the staffed reception desk\.'
+- assertVisible:
+    text: 'Scan visitor pass'
+    enabled: false
+- tapOn: 'Parcels'
+- assertVisible: 'Parcel custody'
+- tapOn: 'New parcel'
+- assertVisible: 'Receive a parcel'
+- assertVisible: 'Collection point · desk-a'
+# CampusField exposes both a static label and the editable control.
+- tapOn:
+    text: 'Consignment reference'
+    index: 1
+- inputText: 'PILOTUNSAVED'
+- hideKeyboard
+- assertVisible: 'PILOTUNSAVED'
+- assertVisible:
+    text: 'Confirm receipt'
+    enabled: false
+- assertVisible:
+    text: 'Save draft'
+    enabled: false
+- runFlow: shared/hand-over.yaml
+
+- runFlow:
+    file: shared/start-duty.yaml
+    label: Sign in privately as a different employee managing Tower A
+- assertVisible: 'Lobby manager'
+- assertVisible: 'headrun-pilot · headrun · tower-a'
+- assertVisible: 'Tower overview'
+- assertVisible: 'Help desk'
+- assertNotVisible: 'Arrivals|Parcels|Receive a parcel|PILOTUNSAVED|Scan visitor pass'
+- extendedWaitUntil:
+    visible: 'View request Pilot lamp check'
+    timeout: 30000
+- tapOn: 'View request Pilot lamp check'
+- extendedWaitUntil:
+    visible: 'room-a · Open · Due .*'
+    timeout: 30000
+- assertVisible: 'Inspect sample lamp'
+- assertVisible: 'Tower A technician'
+- assertVisible:
+    text: 'Assign repair'
+    enabled: false
+- tapOn: 'Tower A technician'
+- tapOn: 'Normal'
+- tapOn:
+    text: 'Assign repair'
+    enabled: true
+- extendedWaitUntil:
+    visible: 'Repair assigned to Facilities\.'
+    timeout: 30000
+- extendedWaitUntil:
+    visible: 'room-a · Normal · Assigned'
+    timeout: 30000
+- runFlow: shared/hand-over.yaml

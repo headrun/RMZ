@@ -1,0 +1,50 @@
+/** Shared opaque surfaces for campus apps. Reserve signal lime for deep spruce. */
+const colors = {
+  paper: '#FBFBF7',
+  ink: '#0A302A',
+  lime: '#D4FA60',
+  white: '#FFFFFF',
+  muted: '#52605C',
+  rule: '#CCD2CC',
+  border: '#75837D',
+  subtle: '#EFF2ED',
+  danger: '#AE1222',
+  dangerSoft: '#FFF0EE',
+  dangerOnInk: '#FF958D',
+  warning: '#704400',
+  warningSoft: '#FFE29A',
+  success: '#116544',
+  mint: '#B6E1C9',
+  mutedOnInk: '#C7DAD2',
+  focus: '#00715C',
+} as const;
+
+export const campusTheme = {
+  colors: { ...colors, onInk: colors.white },
+  actions: {
+    primary: { face: colors.ink, label: colors.white, edge: colors.ink },
+    secondary: { face: colors.paper, label: colors.ink, edge: colors.ink },
+    inverse: { face: colors.white, label: colors.ink, edge: colors.white },
+    danger: { face: colors.danger, label: colors.white, edge: colors.danger },
+    sos: { face: colors.paper, label: colors.danger, edge: colors.danger },
+    sosOnInk: { face: colors.ink, label: colors.dangerOnInk, edge: colors.dangerOnInk },
+    disabled: { face: colors.subtle, label: colors.muted, edge: colors.rule },
+  },
+  interaction: { pressScale: 0.975 },
+  // Photo overlays are for legibility at the edges, never for solid control faces.
+  photoShade: ['rgba(0,15,9,0.78)', 'rgba(0,15,9,0)', 'rgba(0,15,9,0)', 'rgba(0,15,9,0.87)'],
+  photoStops: [0.10, 0.36, 0.56, 0.84],
+  radii: { small: 8, button: 14, card: 16, hero: 20, pill: 999 },
+  spacing: { xs: 4, sm: 8, md: 12, lg: 16, xl: 20, xxl: 24, xxxl: 32 },
+  stroke: { rule: 1, control: 1, focus: 2, icon: 1.75 },
+  target: { minimum: 44, standard: 52 },
+  type: {
+    display: { fontSize: 38, lineHeight: 44, fontWeight: '700', letterSpacing: -1.5 },
+    title: { fontSize: 30, lineHeight: 36, fontWeight: '700', letterSpacing: -1.1 },
+    heading: { fontSize: 24, lineHeight: 30, fontWeight: '700', letterSpacing: -0.65 },
+    body: { fontSize: 17, lineHeight: 24, fontWeight: '400', letterSpacing: -0.2 },
+    label: { fontSize: 17, lineHeight: 22, fontWeight: '600', letterSpacing: -0.25 },
+    detail: { fontSize: 15, lineHeight: 21, fontWeight: '400', letterSpacing: -0.1 },
+    caption: { fontSize: 13, lineHeight: 18, fontWeight: '500', letterSpacing: 0 },
+  },
+} as const;

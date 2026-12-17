@@ -1,0 +1,17 @@
+{
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "channel": "parking-valet-dev"
+    },
+    "preview": {
+      "distribution": "internal",
+      "channel": "parking-valet-preview"
+    },
+    "production": {
+      "channel": "parking-valet-production",
+      "autoIncrement": true
+    }
+  }
+}

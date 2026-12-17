@@ -1,0 +1,23 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "allowJs": true,
+    "types": [
+      "node",
+      "react"
+    ]
+  },
+  "include": [
+    "tools/contracts/**/*.ts",
+    "specs/**/*.ts",
+    "tests/contracts/**/*.ts",
+    "tests/integration/**/*.ts",
+    "tests/journeys/**/*.ts",
+    "tests/migration/**/*.ts",
+    "tests/performance/**/*.ts",
+    "tests/postgres/**/*.ts",
+    "tests/durable-recovery/**/*.ts",
+    "tests/platform/**/*.ts"
+  ]
+}

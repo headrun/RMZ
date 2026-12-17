@@ -1,0 +1,29 @@
+{
+  "expo": {
+    "name": "RMZ Security",
+    "slug": "rmz-security",
+    "scheme": "rmz-security",
+    "version": "0.1.0",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "bundleIdentifier": "dev.rmzcampus.security",
+      "infoPlist": {
+        "CADisableMinimumFrameDurationOnPhone": true
+      }
+    },
+    "android": {
+      "package": "dev.rmzcampus.security"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-dev-client"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

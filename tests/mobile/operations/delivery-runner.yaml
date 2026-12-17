@@ -1,0 +1,20 @@
+appId: dev.rmzcampus.deliveryrunner
+---
+# A04 · W-19 · unprovisioned runner phone
+- launchApp
+- extendedWaitUntil:
+    visible: 'Delivery shift locked'
+    timeout: 20000
+- assertVisible: 'Ask your dispatcher to set up this phone before starting a shift\.'
+- assertVisible: 'For urgent help, contact campus security at the nearest staffed desk\.'
+- assertNotVisible: 'Sign in'
+- assertNotVisible: 'Hand over shift|Refresh queue'
+- assertNotVisible: 'Claim delivery|Confirm pickup|Accept custody|Delivered'
+- stopApp
+- launchApp
+- extendedWaitUntil:
+    visible: 'Delivery shift locked'
+    timeout: 20000
+- assertNotVisible: 'Sign in'
+- assertNotVisible: 'Hand over shift|Refresh queue'
+- assertNotVisible: 'Claim delivery|Confirm pickup|Accept custody|Delivered'

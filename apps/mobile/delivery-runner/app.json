@@ -1,0 +1,29 @@
+{
+  "expo": {
+    "name": "RMZ Delivery Runner",
+    "slug": "rmz-delivery-runner",
+    "scheme": "rmz-delivery-runner",
+    "version": "0.1.0",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "bundleIdentifier": "dev.rmzcampus.deliveryrunner",
+      "infoPlist": {
+        "CADisableMinimumFrameDurationOnPhone": true
+      }
+    },
+    "android": {
+      "package": "dev.rmzcampus.deliveryrunner"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-dev-client"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

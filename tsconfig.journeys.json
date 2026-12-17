@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "noEmit": true,
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "target": "ESNext",
+    "types": ["node"],
+    "skipLibCheck": true
+  },
+  "include": ["tests/mobile/employee/**/*.ts", "packages/design-tokens/tests/**/*.ts"]
+}

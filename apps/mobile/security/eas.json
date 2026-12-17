@@ -1,0 +1,17 @@
+{
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "channel": "security-dev"
+    },
+    "preview": {
+      "distribution": "internal",
+      "channel": "security-preview"
+    },
+    "production": {
+      "channel": "security-production",
+      "autoIncrement": true
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "allowJs": true,
+    "types": [
+      "node",
+      "react"
+    ],
+    "paths": {
+      "@rmz/api-clients": [
+        "./packages/api-clients/./src/index.ts"
+      ],
+      "@rmz/auth-rbac": [
+        "./packages/auth-rbac/./src/index.ts"
+      ],
+      "@rmz/db-core": [
+        "./packages/db-core/./src/index.ts"
+      ],
+      "@rmz/design-tokens": [
+        "./packages/design-tokens/./src/index.ts"
+      ],
+      "@rmz/device-adapters": [
+        "./packages/device-adapters/./src/index.ts"
+      ],
+      "@rmz/employee-journeys": [
+        "./packages/employee-journeys/./src/index.ts"
+      ],
+      "@rmz/event-store": [
+        "./packages/events/./src/index.ts"
+      ],
+      "@rmz/mobile-auth-session": [
+        "./packages/mobile-auth-session/./src/index.ts"
+      ],
+      "@rmz/mobile-design-system": [
+        "./packages/mobile-design-system/./src/index.ts"
+      ],
+      "@rmz/mobile-scanner-nfc-wallet": [
+        "./packages/mobile-scanner-nfc-wallet/./src/index.ts"
+      ],
+      "@rmz/observability": [
+        "./packages/observability/./src/index.ts"
+      ],
+      "@rmz/platform-runtime": [
+        "./packages/platform-runtime/./src/index.ts"
+      ],
+      "@rmz/query-hooks": [
+        "./packages/query-hooks/./src/index.ts"
+      ],
+      "@rmz/service-runtime": [
+        "./packages/service-runtime/./src/index.ts"
+      ],
+      "@rmz/web-ui": [
+        "./packages/web-ui/./src/index.ts"
+      ]
+    }
+  },
+  "include": [
+    "tools/headrun/**/*.ts",
+    "tools/headrun/**/*.tsx"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "rmz-headrun",
+  "main": "cloudflare.mts",
+  "compatibility_date": "2026-12-15",
+  "workers_dev": false,
+  "preview_urls": false,
+  "vars": { "COMPANY_DOMAIN": "headrun.com", "STAFF_OTP": "enabled" },
+  "routes": [{ "pattern": "rmz.headrun.ai", "custom_domain": true }],
+  "observability": {
+    "enabled": false,
+    "logs": { "enabled": false, "invocation_logs": false },
+    "traces": { "enabled": false }
+  },
+  "secrets": { "required": ["ORIGIN_URL", "ORIGIN_SECRET", "RELAY_SECRET", "TESTER_EMAIL"] },
+  "send_email": [
+    { "name": "EMAIL", "allowed_sender_addresses": ["login@rmz-mail.headrun.ai"] }
+  ],
+  "durable_objects": {
+    "bindings": [{ "name": "OTP_NONCES", "class_name": "OtpNonces" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["OtpNonces"] }]
+}

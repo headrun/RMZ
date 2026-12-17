@@ -1,0 +1,14 @@
+packages:
+  - apps/mobile/*
+  - apps/web/*
+  - packages/*
+  - services/*
+  - packages/connectors/*
+
+nodeLinker: hoisted
+# Keep pnpm's dependency check consistent across local and CI Expo commands.
+virtualStoreType: project
+allowBuilds:
+  '@parcel/watcher': false
+  esbuild: true
+minimumReleaseAgeStrict: true

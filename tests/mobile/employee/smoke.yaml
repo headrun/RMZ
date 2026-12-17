@@ -1,0 +1,46 @@
+# Installed pilot build with a fresh synthetic employee. The tester enters
+# the one-use code on the device so it never appears in the flow or logs.
+appId: dev.rmzcampus.employee
+---
+- launchApp
+- extendedWaitUntil:
+    visible: "Welcome to campus"
+    timeout: 30000
+- assertNotVisible: "Show pass|Open demo"
+- tapOn: "Use an employer code"
+- assertVisible: "Employer access"
+# Enter the code and tap Continue on the handset during this wait.
+- extendedWaitUntil:
+    visible: "Show pass"
+    timeout: 120000
+- assertVisible: "Send test SOS"
+- tapOn: "Show pass"
+- extendedWaitUntil:
+    visible: "Temporary Headrun pilot QR.*No physical access.*"
+    timeout: 20000
+- assertVisible: "Send test SOS"
+- tapOn: "Close campus pass"
+- assertNotVisible: "Temporary Headrun pilot QR.*"
+- tapOn: "Activity"
+- assertVisible: "Upcoming"
+- tapOn: "Past"
+- extendedWaitUntil:
+    visible: "No past activity"
+    timeout: 20000
+- tapOn: "Today"
+- assertVisible: "Show pass"
+- tapOn: "Me"
+- scrollUntilVisible:
+    element: "Sign out"
+    direction: DOWN
+- tapOn: "Sign out"
+- extendedWaitUntil:
+    visible: "Welcome to campus"
+    timeout: 30000
+- assertNotVisible: "Show pass|Open demo|Activity|Temporary Headrun pilot QR.*"
+- stopApp
+- launchApp
+- extendedWaitUntil:
+    visible: "Welcome to campus"
+    timeout: 30000
+- assertNotVisible: "Show pass|Open demo|Activity|Temporary Headrun pilot QR.*"

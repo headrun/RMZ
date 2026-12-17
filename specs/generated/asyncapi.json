@@ -1,0 +1,2776 @@
+{
+  "asyncapi": "3.0.0",
+  "info": {
+    "title": "RMZ Campus events",
+    "version": "1.0.0"
+  },
+  "channels": {
+    "incident.created": {
+      "address": "incident.created",
+      "x-producer": "access-and-safety",
+      "x-consumers": [
+        "notifications"
+      ],
+      "messages": {
+        "event": {
+          "name": "incident.created",
+          "contentType": "application/cloudevents+json",
+          "correlationId": {
+            "location": "$message.payload#/correlationid"
+          },
+          "payload": {
+            "schemaFormat": "application/schema+json;version=draft-07",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "specversion": {
+                  "type": "string",
+                  "const": "1.0"
+                },
+                "id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "source": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "type": {
+                  "type": "string",
+                  "const": "incident.created"
+                },
+                "subject": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "time": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                },
+                "datacontenttype": {
+                  "type": "string",
+                  "const": "application/json"
+                },
+                "tenantid": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "campusid": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "entityversion": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "correlationid": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "causationid": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "schemaversion": {
+                  "type": "string",
+                  "const": "1.0.0"
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "incidentId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                    }
+                  },
+                  "required": [
+                    "incidentId"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "specversion",
+                "id",
+                "source",
+                "type",
+                "subject",
+                "time",
+                "datacontenttype",
+                "tenantid",
+                "campusid",
+                "entityversion",
+                "correlationid",
+                "causationid",
+                "schemaversion",
+                "data"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "examples": [
+            {
+              "payload": {
+                "specversion": "1.0",
+                "id": "event-incident.created-0",
+                "source": "/services/access-and-safety",
+                "type": "incident.created",
+                "subject": "incidentId-a",
+                "time": "2026-12-16T00:00:00Z",
+                "datacontenttype": "application/json",
+                "tenantid": "tenant-a",
+                "campusid": "campus-a",
+                "entityversion": 1,
+                "correlationid": "trace-a",
+                "causationid": "operation-synthetic-0001",
+                "schemaversion": "1.0.0",
+                "data": {
+                  "incidentId": "incidentId-a"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "booking.confirmed": {
+      "address": "booking.confirmed",
+      "x-producer": "bookings",
+      "x-consumers": [
+        "notifications",
+        "payments-and-finance",
+        "reporting"
+      ],
+      "messages": {
+        "event": {
+          "name": "booking.confirmed",
+          "contentType": "application/cloudevents+json",
+          "correlationId": {
+            "location": "$message.payload#/correlationid"
+          },
+          "payload": {
+            "schemaFormat": "application/schema+json;version=draft-07",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "specversion": {
+                  "type": "string",
+                  "const": "1.0"
+                },
+                "id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "source": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "type": {
+                  "type": "string",
+                  "const": "booking.confirmed"
+                },
+                "subject": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "time": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                },
+                "datacontenttype": {
+                  "type": "string",
+                  "const": "application/json"
+                },
+                "tenantid": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "campusid": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "entityversion": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "correlationid": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "causationid": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "schemaversion": {
+                  "type": "string",
+                  "const": "1.0.0"
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "bookingId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                    },
+                    "obligationId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                    }
+                  },
+                  "required": [
+                    "bookingId",
+                    "obligationId"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "specversion",
+                "id",
+                "source",
+                "type",
+                "subject",
+                "time",
+                "datacontenttype",
+                "tenantid",
+                "campusid",
+                "entityversion",
+                "correlationid",
+                "causationid",
+                "schemaversion",
+                "data"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "examples": [
+            {
+              "payload": {
+                "specversion": "1.0",
+                "id": "event-booking.confirmed-0",
+                "source": "/services/bookings",
+                "type": "booking.confirmed",
+                "subject": "bookingId-a",
+                "time": "2026-12-16T00:00:00Z",
+                "datacontenttype": "application/json",
+                "tenantid": "tenant-a",
+                "campusid": "campus-a",
+                "entityversion": 1,
+                "correlationid": "trace-a",
+                "causationid": "operation-synthetic-0001",
+                "schemaversion": "1.0.0",
+                "data": {
+                  "bookingId": "bookingId-a",
+                  "obligationId": "obligationId-a"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "content.withdrawn": {
+      "address": "content.withdrawn",
+      "x-producer": "content-and-community",
+      "x-consumers": [
+        "reporting"
+      ],
+      "messages": {
+        "event": {
+          "name": "content.withdrawn",
+          "contentType": "application/cloudevents+json",
+          "correlationId": {
+            "location": "$message.payload#/correlationid"
+          },
+          "payload": {
+            "schemaFormat": "application/schema+json;version=draft-07",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "specversion": {
+                  "type": "string",
+                  "const": "1.0"
+                },
+                "id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "source": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "type": {
+                  "type": "string",
+                  "const": "content.withdrawn"
+                },
+                "subject": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "time": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                },
+                "datacontenttype": {
+                  "type": "string",
+                  "const": "application/json"
+                },
+                "tenantid": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "campusid": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "entityversion": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "correlationid": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "causationid": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "schemaversion": {
+                  "type": "string",
+                  "const": "1.0.0"
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "publicationId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                    }
+                  },
+                  "required": [
+                    "publicationId"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "specversion",
+                "id",
+                "source",
+                "type",
+                "subject",
+                "time",
+                "datacontenttype",
+                "tenantid",
+                "campusid",
+                "entityversion",
+                "correlationid",
+                "causationid",
+                "schemaversion",
+                "data"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "examples": [
+            {
+              "payload": {
+                "specversion": "1.0",
+                "id": "event-content.withdrawn-0",
+                "source": "/services/content-and-community",
+                "type": "content.withdrawn",
+                "subject": "publicationId-a",
+                "time": "2026-12-16T00:00:00Z",
+                "datacontenttype": "application/json",
+                "tenantid": "tenant-a",
+                "campusid": "campus-a",
+                "entityversion": 1,
+                "correlationid": "trace-a",
+                "causationid": "operation-synthetic-0001",
+                "schemaversion": "1.0.0",
+                "data": {
+                  "publicationId": "publicationId-a"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "ticket.admitted": {
+      "address": "ticket.admitted",
+      "x-producer": "events",
+      "x-consumers": [
+        "reporting"
+      ],
+      "messages": {
+        "event": {
+          "name": "ticket.admitted",
+          "contentType": "application/cloudevents+json",
+          "correlationId": {
+            "location": "$message.payload#/correlationid"
+          },
+          "payload": {
+            "schemaFormat": "application/schema+json;version=draft-07",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "specversion": {
+                  "type": "string",
+                  "const": "1.0"
+                },
+                "id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "source": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "type": {
+                  "type": "string",
+                  "const": "ticket.admitted"
+                },
+                "subject": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "time": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                },
+                "datacontenttype": {
+                  "type": "string",
+                  "const": "application/json"
+                },
+                "tenantid": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "campusid": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "entityversion": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "correlationid": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "causationid": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "schemaversion": {
+                  "type": "string",
+                  "const": "1.0.0"
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "eventId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                    },
+                    "organiserId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                    },
+                    "doorId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                    }
+                  },
+                  "required": [
+                    "eventId",
+                    "organiserId",
+                    "doorId"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "specversion",
+                "id",
+                "source",
+                "type",
+                "subject",
+                "time",
+                "datacontenttype",
+                "tenantid",
+                "campusid",
+                "entityversion",
+                "correlationid",
+                "causationid",
+                "schemaversion",
+                "data"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "examples": [
+            {
+              "payload": {
+                "specversion": "1.0",
+                "id": "event-ticket.admitted-0",
+                "source": "/services/events",
+                "type": "ticket.admitted",
+                "subject": "registration-a",
+                "time": "2026-12-16T00:00:00Z",
+                "datacontenttype": "application/json",
+                "tenantid": "tenant-a",
+                "campusid": "campus-a",
+                "entityversion": 1,
+                "correlationid": "trace-a",
+                "causationid": "operation-synthetic-0001",
+                "schemaversion": "1.0.0",
+                "data": {
+                  "eventId": "eventId-a",
+                  "organiserId": "organiserId-a",
+                  "doorId": "doorId-a"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "order.ready": {
+      "address": "order.ready",
+      "x-producer": "food-ordering",
+      "x-consumers": [
+        "notifications",
+        "runner-delivery"
+      ],
+      "messages": {
+        "event": {
+          "name": "order.ready",
+          "contentType": "application/cloudevents+json",
+          "correlationId": {
+            "location": "$message.payload#/correlationid"
+          },
+          "payload": {
+            "schemaFormat": "application/schema+json;version=draft-07",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "specversion": {
+                  "type": "string",
+                  "const": "1.0"
+                },
+                "id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "source": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "type": {
+                  "type": "string",
+                  "const": "order.ready"
+                },
+                "subject": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "time": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                },
+                "datacontenttype": {
+                  "type": "string",
+                  "const": "application/json"
+                },
+                "tenantid": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "campusid": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "entityversion": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "correlationid": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "causationid": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "schemaversion": {
+                  "type": "string",
+                  "const": "1.0.0"
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "orderId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                    },
+                    "outletId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                    },
+                    "fulfilment": {
+                      "type": "string",
+                      "enum": [
+                        "PICKUP",
+                        "DESK"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "orderId",
+                    "outletId",
+                    "fulfilment"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "specversion",
+                "id",
+                "source",
+                "type",
+                "subject",
+                "time",
+                "datacontenttype",
+                "tenantid",
+                "campusid",
+                "entityversion",
+                "correlationid",
+                "causationid",
+                "schemaversion",
+                "data"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "examples": [
+            {
+              "payload": {
+                "specversion": "1.0",
+                "id": "event-order.ready-0",
+                "source": "/services/food-ordering",
+                "type": "order.ready",
+                "subject": "orderId-a",
+                "time": "2026-12-16T00:00:00Z",
+                "datacontenttype": "application/json",
+                "tenantid": "tenant-a",
+                "campusid": "campus-a",
+                "entityversion": 1,
+                "correlationid": "trace-a",
+                "causationid": "operation-synthetic-0001",
+                "schemaversion": "1.0.0",
+                "data": {
+                  "orderId": "orderId-a",
+                  "outletId": "outletId-a",
+                  "fulfilment": "PICKUP"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "identity.employee.offboarded": {
+      "address": "identity.employee.offboarded",
+      "x-producer": "identity-and-tenancy",
+      "x-consumers": [
+        "access-and-safety",
+        "bookings",
+        "content-and-community",
+        "events",
+        "food-ordering",
+        "mobility",
+        "notifications",
+        "payments-and-finance",
+        "runner-delivery",
+        "visitors-and-parcels",
+        "workplace-services"
+      ],
+      "messages": {
+        "event": {
+          "name": "identity.employee.offboarded",
+          "contentType": "application/cloudevents+json",
+          "correlationId": {
+            "location": "$message.payload#/correlationid"
+          },
+          "payload": {
+            "schemaFormat": "application/schema+json;version=draft-07",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "specversion": {
+                  "type": "string",
+                  "const": "1.0"
+                },
+                "id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "source": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "type": {
+                  "type": "string",
+                  "const": "identity.employee.offboarded"
+                },
+                "subject": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "time": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                },
+                "datacontenttype": {
+                  "type": "string",
+                  "const": "application/json"
+                },
+                "tenantid": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "campusid": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "entityversion": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "correlationid": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "causationid": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "schemaversion": {
+                  "type": "string",
+                  "const": "1.0.0"
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "employmentId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                    },
+                    "principalId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                    }
+                  },
+                  "required": [
+                    "employmentId",
+                    "principalId"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "specversion",
+                "id",
+                "source",
+                "type",
+                "subject",
+                "time",
+                "datacontenttype",
+                "tenantid",
+                "campusid",
+                "entityversion",
+                "correlationid",
+                "causationid",
+                "schemaversion",
+                "data"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "examples": [
+            {
+              "payload": {
+                "specversion": "1.0",
+                "id": "event-identity.employee.offboarded-0",
+                "source": "/services/identity-and-tenancy",
+                "type": "identity.employee.offboarded",
+                "subject": "employmentId-a",
+                "time": "2026-12-16T00:00:00Z",
+                "datacontenttype": "application/json",
+                "tenantid": "tenant-a",
+                "campusid": "campus-a",
+                "entityversion": 1,
+                "correlationid": "trace-a",
+                "causationid": "operation-synthetic-0001",
+                "schemaversion": "1.0.0",
+                "data": {
+                  "employmentId": "employmentId-a",
+                  "principalId": "principalId-a"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "identity.grant.revoked": {
+      "address": "identity.grant.revoked",
+      "x-producer": "identity-and-tenancy",
+      "x-consumers": [
+        "access-and-safety",
+        "bookings",
+        "content-and-community",
+        "events",
+        "food-ordering",
+        "mobility",
+        "notifications",
+        "runner-delivery",
+        "visitors-and-parcels",
+        "workplace-services"
+      ],
+      "messages": {
+        "event": {
+          "name": "identity.grant.revoked",
+          "contentType": "application/cloudevents+json",
+          "correlationId": {
+            "location": "$message.payload#/correlationid"
+          },
+          "payload": {
+            "schemaFormat": "application/schema+json;version=draft-07",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "specversion": {
+                  "type": "string",
+                  "const": "1.0"
+                },
+                "id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "source": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "type": {
+                  "type": "string",
+                  "const": "identity.grant.revoked"
+                },
+                "subject": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "time": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                },
+                "datacontenttype": {
+                  "type": "string",
+                  "const": "application/json"
+                },
+                "tenantid": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "campusid": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "entityversion": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "correlationid": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "causationid": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "schemaversion": {
+                  "type": "string",
+                  "const": "1.0.0"
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "grantId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                    },
+                    "principalId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                    }
+                  },
+                  "required": [
+                    "grantId",
+                    "principalId"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "specversion",
+                "id",
+                "source",
+                "type",
+                "subject",
+                "time",
+                "datacontenttype",
+                "tenantid",
+                "campusid",
+                "entityversion",
+                "correlationid",
+                "causationid",
+                "schemaversion",
+                "data"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "examples": [
+            {
+              "payload": {
+                "specversion": "1.0",
+                "id": "event-identity.grant.revoked-0",
+                "source": "/services/identity-and-tenancy",
+                "type": "identity.grant.revoked",
+                "subject": "grantId-a",
+                "time": "2026-12-16T00:00:00Z",
+                "datacontenttype": "application/json",
+                "tenantid": "tenant-a",
+                "campusid": "campus-a",
+                "entityversion": 1,
+                "correlationid": "trace-a",
+                "causationid": "operation-synthetic-0001",
+                "schemaversion": "1.0.0",
+                "data": {
+                  "grantId": "grantId-a",
+                  "principalId": "principalId-a"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "parking.exit-authorised": {
+      "address": "parking.exit-authorised",
+      "x-producer": "mobility",
+      "x-consumers": [
+        "payments-and-finance",
+        "reporting"
+      ],
+      "messages": {
+        "event": {
+          "name": "parking.exit-authorised",
+          "contentType": "application/cloudevents+json",
+          "correlationId": {
+            "location": "$message.payload#/correlationid"
+          },
+          "payload": {
+            "schemaFormat": "application/schema+json;version=draft-07",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "specversion": {
+                  "type": "string",
+                  "const": "1.0"
+                },
+                "id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "source": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "type": {
+                  "type": "string",
+                  "const": "parking.exit-authorised"
+                },
+                "subject": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "time": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                },
+                "datacontenttype": {
+                  "type": "string",
+                  "const": "application/json"
+                },
+                "tenantid": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "campusid": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "entityversion": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "correlationid": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "causationid": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "schemaversion": {
+                  "type": "string",
+                  "const": "1.0.0"
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "sessionId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                    },
+                    "obligationId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                    },
+                    "settlement": {
+                      "type": "string",
+                      "enum": [
+                        "PENDING",
+                        "SETTLED"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "sessionId",
+                    "obligationId",
+                    "settlement"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "specversion",
+                "id",
+                "source",
+                "type",
+                "subject",
+                "time",
+                "datacontenttype",
+                "tenantid",
+                "campusid",
+                "entityversion",
+                "correlationid",
+                "causationid",
+                "schemaversion",
+                "data"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "examples": [
+            {
+              "payload": {
+                "specversion": "1.0",
+                "id": "event-parking.exit-authorised-0",
+                "source": "/services/mobility",
+                "type": "parking.exit-authorised",
+                "subject": "sessionId-a",
+                "time": "2026-12-16T00:00:00Z",
+                "datacontenttype": "application/json",
+                "tenantid": "tenant-a",
+                "campusid": "campus-a",
+                "entityversion": 1,
+                "correlationid": "trace-a",
+                "causationid": "operation-synthetic-0001",
+                "schemaversion": "1.0.0",
+                "data": {
+                  "sessionId": "sessionId-a",
+                  "obligationId": "obligationId-a",
+                  "settlement": "PENDING"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "funding.confirmed": {
+      "address": "funding.confirmed",
+      "x-producer": "payments-and-finance",
+      "x-consumers": [
+        "bookings",
+        "events",
+        "food-ordering",
+        "mobility"
+      ],
+      "messages": {
+        "event": {
+          "name": "funding.confirmed",
+          "contentType": "application/cloudevents+json",
+          "correlationId": {
+            "location": "$message.payload#/correlationid"
+          },
+          "payload": {
+            "schemaFormat": "application/schema+json;version=draft-07",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "specversion": {
+                  "type": "string",
+                  "const": "1.0"
+                },
+                "id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "source": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "type": {
+                  "type": "string",
+                  "const": "funding.confirmed"
+                },
+                "subject": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "time": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                },
+                "datacontenttype": {
+                  "type": "string",
+                  "const": "application/json"
+                },
+                "tenantid": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "campusid": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "entityversion": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "correlationid": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "causationid": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "schemaversion": {
+                  "type": "string",
+                  "const": "1.0.0"
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "obligationId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                    },
+                    "sourceType": {
+                      "type": "string",
+                      "enum": [
+                        "PARKING",
+                        "EV",
+                        "FOOD",
+                        "BOOKING",
+                        "EVENT"
+                      ]
+                    },
+                    "sourceId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                    }
+                  },
+                  "required": [
+                    "obligationId",
+                    "sourceType",
+                    "sourceId"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "specversion",
+                "id",
+                "source",
+                "type",
+                "subject",
+                "time",
+                "datacontenttype",
+                "tenantid",
+                "campusid",
+                "entityversion",
+                "correlationid",
+                "causationid",
+                "schemaversion",
+                "data"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "examples": [
+            {
+              "payload": {
+                "specversion": "1.0",
+                "id": "event-funding.confirmed-0",
+                "source": "/services/payments-and-finance",
+                "type": "funding.confirmed",
+                "subject": "obligationId-a",
+                "time": "2026-12-16T00:00:00Z",
+                "datacontenttype": "application/json",
+                "tenantid": "tenant-a",
+                "campusid": "campus-a",
+                "entityversion": 1,
+                "correlationid": "trace-a",
+                "causationid": "operation-synthetic-0001",
+                "schemaversion": "1.0.0",
+                "data": {
+                  "obligationId": "obligationId-a",
+                  "sourceType": "PARKING",
+                  "sourceId": "sourceId-a"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "funding.reversed": {
+      "address": "funding.reversed",
+      "x-producer": "payments-and-finance",
+      "x-consumers": [
+        "bookings",
+        "events",
+        "food-ordering",
+        "mobility",
+        "reporting"
+      ],
+      "messages": {
+        "event": {
+          "name": "funding.reversed",
+          "contentType": "application/cloudevents+json",
+          "correlationId": {
+            "location": "$message.payload#/correlationid"
+          },
+          "payload": {
+            "schemaFormat": "application/schema+json;version=draft-07",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "specversion": {
+                  "type": "string",
+                  "const": "1.0"
+                },
+                "id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "source": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "type": {
+                  "type": "string",
+                  "const": "funding.reversed"
+                },
+                "subject": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "time": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                },
+                "datacontenttype": {
+                  "type": "string",
+                  "const": "application/json"
+                },
+                "tenantid": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "campusid": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "entityversion": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "correlationid": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "causationid": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "schemaversion": {
+                  "type": "string",
+                  "const": "1.0.0"
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "obligationId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                    },
+                    "sourceType": {
+                      "type": "string",
+                      "enum": [
+                        "PARKING",
+                        "EV",
+                        "FOOD",
+                        "BOOKING",
+                        "EVENT"
+                      ]
+                    },
+                    "sourceId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                    },
+                    "reversalId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                    },
+                    "extent": {
+                      "type": "string",
+                      "enum": [
+                        "PARTIAL",
+                        "FULL"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "obligationId",
+                    "sourceType",
+                    "sourceId",
+                    "reversalId",
+                    "extent"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "specversion",
+                "id",
+                "source",
+                "type",
+                "subject",
+                "time",
+                "datacontenttype",
+                "tenantid",
+                "campusid",
+                "entityversion",
+                "correlationid",
+                "causationid",
+                "schemaversion",
+                "data"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "examples": [
+            {
+              "payload": {
+                "specversion": "1.0",
+                "id": "event-funding.reversed-0",
+                "source": "/services/payments-and-finance",
+                "type": "funding.reversed",
+                "subject": "obligationId-a",
+                "time": "2026-12-16T00:00:00Z",
+                "datacontenttype": "application/json",
+                "tenantid": "tenant-a",
+                "campusid": "campus-a",
+                "entityversion": 1,
+                "correlationid": "trace-a",
+                "causationid": "operation-synthetic-0001",
+                "schemaversion": "1.0.0",
+                "data": {
+                  "obligationId": "obligationId-a",
+                  "sourceType": "PARKING",
+                  "sourceId": "sourceId-a",
+                  "reversalId": "reversalId-a",
+                  "extent": "PARTIAL"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "payment.captured": {
+      "address": "payment.captured",
+      "x-producer": "payments-and-finance",
+      "x-consumers": [
+        "payments-and-finance"
+      ],
+      "messages": {
+        "event": {
+          "name": "payment.captured",
+          "contentType": "application/cloudevents+json",
+          "correlationId": {
+            "location": "$message.payload#/correlationid"
+          },
+          "payload": {
+            "schemaFormat": "application/schema+json;version=draft-07",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "specversion": {
+                  "type": "string",
+                  "const": "1.0"
+                },
+                "id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "source": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "type": {
+                  "type": "string",
+                  "const": "payment.captured"
+                },
+                "subject": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "time": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                },
+                "datacontenttype": {
+                  "type": "string",
+                  "const": "application/json"
+                },
+                "tenantid": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "campusid": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "entityversion": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "correlationid": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "causationid": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "schemaversion": {
+                  "type": "string",
+                  "const": "1.0.0"
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "obligationId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                    },
+                    "attemptId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                    },
+                    "captureId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                    },
+                    "amountPaise": {
+                      "type": "integer",
+                      "exclusiveMinimum": 0,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "obligationId",
+                    "attemptId",
+                    "captureId",
+                    "amountPaise"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "specversion",
+                "id",
+                "source",
+                "type",
+                "subject",
+                "time",
+                "datacontenttype",
+                "tenantid",
+                "campusid",
+                "entityversion",
+                "correlationid",
+                "causationid",
+                "schemaversion",
+                "data"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "examples": [
+            {
+              "payload": {
+                "specversion": "1.0",
+                "id": "event-payment.captured-0",
+                "source": "/services/payments-and-finance",
+                "type": "payment.captured",
+                "subject": "captureId-a",
+                "time": "2026-12-16T00:00:00Z",
+                "datacontenttype": "application/json",
+                "tenantid": "tenant-a",
+                "campusid": "campus-a",
+                "entityversion": 1,
+                "correlationid": "trace-a",
+                "causationid": "operation-synthetic-0001",
+                "schemaversion": "1.0.0",
+                "data": {
+                  "obligationId": "obligationId-a",
+                  "attemptId": "attemptId-a",
+                  "captureId": "captureId-a",
+                  "amountPaise": 1
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "delivery.completed": {
+      "address": "delivery.completed",
+      "x-producer": "runner-delivery",
+      "x-consumers": [
+        "food-ordering",
+        "payments-and-finance",
+        "reporting"
+      ],
+      "messages": {
+        "event": {
+          "name": "delivery.completed",
+          "contentType": "application/cloudevents+json",
+          "correlationId": {
+            "location": "$message.payload#/correlationid"
+          },
+          "payload": {
+            "schemaFormat": "application/schema+json;version=draft-07",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "specversion": {
+                  "type": "string",
+                  "const": "1.0"
+                },
+                "id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "source": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "type": {
+                  "type": "string",
+                  "const": "delivery.completed"
+                },
+                "subject": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "time": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                },
+                "datacontenttype": {
+                  "type": "string",
+                  "const": "application/json"
+                },
+                "tenantid": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "campusid": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "entityversion": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "correlationid": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "causationid": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "schemaversion": {
+                  "type": "string",
+                  "const": "1.0.0"
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "orderId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                    },
+                    "deliveryId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                    },
+                    "completedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                    }
+                  },
+                  "required": [
+                    "orderId",
+                    "deliveryId",
+                    "completedAt"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "specversion",
+                "id",
+                "source",
+                "type",
+                "subject",
+                "time",
+                "datacontenttype",
+                "tenantid",
+                "campusid",
+                "entityversion",
+                "correlationid",
+                "causationid",
+                "schemaversion",
+                "data"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "examples": [
+            {
+              "payload": {
+                "specversion": "1.0",
+                "id": "event-delivery.completed-0",
+                "source": "/services/runner-delivery",
+                "type": "delivery.completed",
+                "subject": "deliveryId-a",
+                "time": "2026-12-16T00:00:00Z",
+                "datacontenttype": "application/json",
+                "tenantid": "tenant-a",
+                "campusid": "campus-a",
+                "entityversion": 1,
+                "correlationid": "trace-a",
+                "causationid": "operation-synthetic-0001",
+                "schemaversion": "1.0.0",
+                "data": {
+                  "orderId": "orderId-a",
+                  "deliveryId": "deliveryId-a",
+                  "completedAt": "2026-12-16T00:00:00Z"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "visitor.arrival-confirmed": {
+      "address": "visitor.arrival-confirmed",
+      "x-producer": "visitors-and-parcels",
+      "x-consumers": [
+        "notifications",
+        "reporting"
+      ],
+      "messages": {
+        "event": {
+          "name": "visitor.arrival-confirmed",
+          "contentType": "application/cloudevents+json",
+          "correlationId": {
+            "location": "$message.payload#/correlationid"
+          },
+          "payload": {
+            "schemaFormat": "application/schema+json;version=draft-07",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "specversion": {
+                  "type": "string",
+                  "const": "1.0"
+                },
+                "id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "source": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "type": {
+                  "type": "string",
+                  "const": "visitor.arrival-confirmed"
+                },
+                "subject": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "time": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                },
+                "datacontenttype": {
+                  "type": "string",
+                  "const": "application/json"
+                },
+                "tenantid": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "campusid": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "entityversion": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "correlationid": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "causationid": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "schemaversion": {
+                  "type": "string",
+                  "const": "1.0.0"
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "visitId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                    },
+                    "memberId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                    },
+                    "hostId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                    },
+                    "arrivalId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                    }
+                  },
+                  "required": [
+                    "visitId",
+                    "memberId",
+                    "hostId",
+                    "arrivalId"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "specversion",
+                "id",
+                "source",
+                "type",
+                "subject",
+                "time",
+                "datacontenttype",
+                "tenantid",
+                "campusid",
+                "entityversion",
+                "correlationid",
+                "causationid",
+                "schemaversion",
+                "data"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "examples": [
+            {
+              "payload": {
+                "specversion": "1.0",
+                "id": "event-visitor.arrival-confirmed-0",
+                "source": "/services/visitors-and-parcels",
+                "type": "visitor.arrival-confirmed",
+                "subject": "memberId-a",
+                "time": "2026-12-16T00:00:00Z",
+                "datacontenttype": "application/json",
+                "tenantid": "tenant-a",
+                "campusid": "campus-a",
+                "entityversion": 1,
+                "correlationid": "trace-a",
+                "causationid": "operation-synthetic-0001",
+                "schemaversion": "1.0.0",
+                "data": {
+                  "visitId": "visitId-a",
+                  "memberId": "memberId-a",
+                  "hostId": "hostId-a",
+                  "arrivalId": "arrivalId-a"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "repair.closed": {
+      "address": "repair.closed",
+      "x-producer": "workplace-services",
+      "x-consumers": [
+        "content-and-community",
+        "notifications"
+      ],
+      "messages": {
+        "event": {
+          "name": "repair.closed",
+          "contentType": "application/cloudevents+json",
+          "correlationId": {
+            "location": "$message.payload#/correlationid"
+          },
+          "payload": {
+            "schemaFormat": "application/schema+json;version=draft-07",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "specversion": {
+                  "type": "string",
+                  "const": "1.0"
+                },
+                "id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "source": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "type": {
+                  "type": "string",
+                  "const": "repair.closed"
+                },
+                "subject": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "time": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                },
+                "datacontenttype": {
+                  "type": "string",
+                  "const": "application/json"
+                },
+                "tenantid": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "campusid": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "entityversion": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "correlationid": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "causationid": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                },
+                "schemaversion": {
+                  "type": "string",
+                  "const": "1.0.0"
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "requestId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                    },
+                    "requesterId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._~-]{0,127}$"
+                    }
+                  },
+                  "required": [
+                    "requestId",
+                    "requesterId"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "specversion",
+                "id",
+                "source",
+                "type",
+                "subject",
+                "time",
+                "datacontenttype",
+                "tenantid",
+                "campusid",
+                "entityversion",
+                "correlationid",
+                "causationid",
+                "schemaversion",
+                "data"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "examples": [
+            {
+              "payload": {
+                "specversion": "1.0",
+                "id": "event-repair.closed-0",
+                "source": "/services/workplace-services",
+                "type": "repair.closed",
+                "subject": "requestId-a",
+                "time": "2026-12-16T00:00:00Z",
+                "datacontenttype": "application/json",
+                "tenantid": "tenant-a",
+                "campusid": "campus-a",
+                "entityversion": 1,
+                "correlationid": "trace-a",
+                "causationid": "operation-synthetic-0001",
+                "schemaversion": "1.0.0",
+                "data": {
+                  "requestId": "requestId-a",
+                  "requesterId": "requesterId-a"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "operations": {
+    "access-and-safety.send.incident.created": {
+      "action": "send",
+      "x-domain": "access-and-safety",
+      "channel": {
+        "$ref": "#/channels/incident.created"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/incident.created/messages/event"
+        }
+      ]
+    },
+    "bookings.send.booking.confirmed": {
+      "action": "send",
+      "x-domain": "bookings",
+      "channel": {
+        "$ref": "#/channels/booking.confirmed"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/booking.confirmed/messages/event"
+        }
+      ]
+    },
+    "content-and-community.send.content.withdrawn": {
+      "action": "send",
+      "x-domain": "content-and-community",
+      "channel": {
+        "$ref": "#/channels/content.withdrawn"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/content.withdrawn/messages/event"
+        }
+      ]
+    },
+    "events.send.ticket.admitted": {
+      "action": "send",
+      "x-domain": "events",
+      "channel": {
+        "$ref": "#/channels/ticket.admitted"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/ticket.admitted/messages/event"
+        }
+      ]
+    },
+    "food-ordering.send.order.ready": {
+      "action": "send",
+      "x-domain": "food-ordering",
+      "channel": {
+        "$ref": "#/channels/order.ready"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/order.ready/messages/event"
+        }
+      ]
+    },
+    "identity-and-tenancy.send.identity.employee.offboarded": {
+      "action": "send",
+      "x-domain": "identity-and-tenancy",
+      "channel": {
+        "$ref": "#/channels/identity.employee.offboarded"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/identity.employee.offboarded/messages/event"
+        }
+      ]
+    },
+    "identity-and-tenancy.send.identity.grant.revoked": {
+      "action": "send",
+      "x-domain": "identity-and-tenancy",
+      "channel": {
+        "$ref": "#/channels/identity.grant.revoked"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/identity.grant.revoked/messages/event"
+        }
+      ]
+    },
+    "mobility.send.parking.exit-authorised": {
+      "action": "send",
+      "x-domain": "mobility",
+      "channel": {
+        "$ref": "#/channels/parking.exit-authorised"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/parking.exit-authorised/messages/event"
+        }
+      ]
+    },
+    "payments-and-finance.send.funding.confirmed": {
+      "action": "send",
+      "x-domain": "payments-and-finance",
+      "channel": {
+        "$ref": "#/channels/funding.confirmed"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/funding.confirmed/messages/event"
+        }
+      ]
+    },
+    "payments-and-finance.send.funding.reversed": {
+      "action": "send",
+      "x-domain": "payments-and-finance",
+      "channel": {
+        "$ref": "#/channels/funding.reversed"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/funding.reversed/messages/event"
+        }
+      ]
+    },
+    "payments-and-finance.send.payment.captured": {
+      "action": "send",
+      "x-domain": "payments-and-finance",
+      "channel": {
+        "$ref": "#/channels/payment.captured"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/payment.captured/messages/event"
+        }
+      ]
+    },
+    "runner-delivery.send.delivery.completed": {
+      "action": "send",
+      "x-domain": "runner-delivery",
+      "channel": {
+        "$ref": "#/channels/delivery.completed"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/delivery.completed/messages/event"
+        }
+      ]
+    },
+    "visitors-and-parcels.send.visitor.arrival-confirmed": {
+      "action": "send",
+      "x-domain": "visitors-and-parcels",
+      "channel": {
+        "$ref": "#/channels/visitor.arrival-confirmed"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/visitor.arrival-confirmed/messages/event"
+        }
+      ]
+    },
+    "workplace-services.send.repair.closed": {
+      "action": "send",
+      "x-domain": "workplace-services",
+      "channel": {
+        "$ref": "#/channels/repair.closed"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/repair.closed/messages/event"
+        }
+      ]
+    },
+    "access-and-safety.receive.identity.employee.offboarded": {
+      "action": "receive",
+      "x-domain": "access-and-safety",
+      "channel": {
+        "$ref": "#/channels/identity.employee.offboarded"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/identity.employee.offboarded/messages/event"
+        }
+      ]
+    },
+    "access-and-safety.receive.identity.grant.revoked": {
+      "action": "receive",
+      "x-domain": "access-and-safety",
+      "channel": {
+        "$ref": "#/channels/identity.grant.revoked"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/identity.grant.revoked/messages/event"
+        }
+      ]
+    },
+    "bookings.receive.funding.confirmed": {
+      "action": "receive",
+      "x-domain": "bookings",
+      "channel": {
+        "$ref": "#/channels/funding.confirmed"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/funding.confirmed/messages/event"
+        }
+      ]
+    },
+    "bookings.receive.funding.reversed": {
+      "action": "receive",
+      "x-domain": "bookings",
+      "channel": {
+        "$ref": "#/channels/funding.reversed"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/funding.reversed/messages/event"
+        }
+      ]
+    },
+    "bookings.receive.identity.employee.offboarded": {
+      "action": "receive",
+      "x-domain": "bookings",
+      "channel": {
+        "$ref": "#/channels/identity.employee.offboarded"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/identity.employee.offboarded/messages/event"
+        }
+      ]
+    },
+    "bookings.receive.identity.grant.revoked": {
+      "action": "receive",
+      "x-domain": "bookings",
+      "channel": {
+        "$ref": "#/channels/identity.grant.revoked"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/identity.grant.revoked/messages/event"
+        }
+      ]
+    },
+    "content-and-community.receive.identity.employee.offboarded": {
+      "action": "receive",
+      "x-domain": "content-and-community",
+      "channel": {
+        "$ref": "#/channels/identity.employee.offboarded"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/identity.employee.offboarded/messages/event"
+        }
+      ]
+    },
+    "content-and-community.receive.identity.grant.revoked": {
+      "action": "receive",
+      "x-domain": "content-and-community",
+      "channel": {
+        "$ref": "#/channels/identity.grant.revoked"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/identity.grant.revoked/messages/event"
+        }
+      ]
+    },
+    "content-and-community.receive.repair.closed": {
+      "action": "receive",
+      "x-domain": "content-and-community",
+      "channel": {
+        "$ref": "#/channels/repair.closed"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/repair.closed/messages/event"
+        }
+      ]
+    },
+    "events.receive.funding.confirmed": {
+      "action": "receive",
+      "x-domain": "events",
+      "channel": {
+        "$ref": "#/channels/funding.confirmed"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/funding.confirmed/messages/event"
+        }
+      ]
+    },
+    "events.receive.funding.reversed": {
+      "action": "receive",
+      "x-domain": "events",
+      "channel": {
+        "$ref": "#/channels/funding.reversed"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/funding.reversed/messages/event"
+        }
+      ]
+    },
+    "events.receive.identity.employee.offboarded": {
+      "action": "receive",
+      "x-domain": "events",
+      "channel": {
+        "$ref": "#/channels/identity.employee.offboarded"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/identity.employee.offboarded/messages/event"
+        }
+      ]
+    },
+    "events.receive.identity.grant.revoked": {
+      "action": "receive",
+      "x-domain": "events",
+      "channel": {
+        "$ref": "#/channels/identity.grant.revoked"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/identity.grant.revoked/messages/event"
+        }
+      ]
+    },
+    "food-ordering.receive.delivery.completed": {
+      "action": "receive",
+      "x-domain": "food-ordering",
+      "channel": {
+        "$ref": "#/channels/delivery.completed"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/delivery.completed/messages/event"
+        }
+      ]
+    },
+    "food-ordering.receive.funding.confirmed": {
+      "action": "receive",
+      "x-domain": "food-ordering",
+      "channel": {
+        "$ref": "#/channels/funding.confirmed"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/funding.confirmed/messages/event"
+        }
+      ]
+    },
+    "food-ordering.receive.funding.reversed": {
+      "action": "receive",
+      "x-domain": "food-ordering",
+      "channel": {
+        "$ref": "#/channels/funding.reversed"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/funding.reversed/messages/event"
+        }
+      ]
+    },
+    "food-ordering.receive.identity.employee.offboarded": {
+      "action": "receive",
+      "x-domain": "food-ordering",
+      "channel": {
+        "$ref": "#/channels/identity.employee.offboarded"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/identity.employee.offboarded/messages/event"
+        }
+      ]
+    },
+    "food-ordering.receive.identity.grant.revoked": {
+      "action": "receive",
+      "x-domain": "food-ordering",
+      "channel": {
+        "$ref": "#/channels/identity.grant.revoked"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/identity.grant.revoked/messages/event"
+        }
+      ]
+    },
+    "mobility.receive.funding.confirmed": {
+      "action": "receive",
+      "x-domain": "mobility",
+      "channel": {
+        "$ref": "#/channels/funding.confirmed"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/funding.confirmed/messages/event"
+        }
+      ]
+    },
+    "mobility.receive.funding.reversed": {
+      "action": "receive",
+      "x-domain": "mobility",
+      "channel": {
+        "$ref": "#/channels/funding.reversed"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/funding.reversed/messages/event"
+        }
+      ]
+    },
+    "mobility.receive.identity.employee.offboarded": {
+      "action": "receive",
+      "x-domain": "mobility",
+      "channel": {
+        "$ref": "#/channels/identity.employee.offboarded"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/identity.employee.offboarded/messages/event"
+        }
+      ]
+    },
+    "mobility.receive.identity.grant.revoked": {
+      "action": "receive",
+      "x-domain": "mobility",
+      "channel": {
+        "$ref": "#/channels/identity.grant.revoked"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/identity.grant.revoked/messages/event"
+        }
+      ]
+    },
+    "notifications.receive.booking.confirmed": {
+      "action": "receive",
+      "x-domain": "notifications",
+      "channel": {
+        "$ref": "#/channels/booking.confirmed"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/booking.confirmed/messages/event"
+        }
+      ]
+    },
+    "notifications.receive.identity.employee.offboarded": {
+      "action": "receive",
+      "x-domain": "notifications",
+      "channel": {
+        "$ref": "#/channels/identity.employee.offboarded"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/identity.employee.offboarded/messages/event"
+        }
+      ]
+    },
+    "notifications.receive.identity.grant.revoked": {
+      "action": "receive",
+      "x-domain": "notifications",
+      "channel": {
+        "$ref": "#/channels/identity.grant.revoked"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/identity.grant.revoked/messages/event"
+        }
+      ]
+    },
+    "notifications.receive.incident.created": {
+      "action": "receive",
+      "x-domain": "notifications",
+      "channel": {
+        "$ref": "#/channels/incident.created"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/incident.created/messages/event"
+        }
+      ]
+    },
+    "notifications.receive.order.ready": {
+      "action": "receive",
+      "x-domain": "notifications",
+      "channel": {
+        "$ref": "#/channels/order.ready"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/order.ready/messages/event"
+        }
+      ]
+    },
+    "notifications.receive.repair.closed": {
+      "action": "receive",
+      "x-domain": "notifications",
+      "channel": {
+        "$ref": "#/channels/repair.closed"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/repair.closed/messages/event"
+        }
+      ]
+    },
+    "notifications.receive.visitor.arrival-confirmed": {
+      "action": "receive",
+      "x-domain": "notifications",
+      "channel": {
+        "$ref": "#/channels/visitor.arrival-confirmed"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/visitor.arrival-confirmed/messages/event"
+        }
+      ]
+    },
+    "payments-and-finance.receive.booking.confirmed": {
+      "action": "receive",
+      "x-domain": "payments-and-finance",
+      "channel": {
+        "$ref": "#/channels/booking.confirmed"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/booking.confirmed/messages/event"
+        }
+      ]
+    },
+    "payments-and-finance.receive.delivery.completed": {
+      "action": "receive",
+      "x-domain": "payments-and-finance",
+      "channel": {
+        "$ref": "#/channels/delivery.completed"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/delivery.completed/messages/event"
+        }
+      ]
+    },
+    "payments-and-finance.receive.identity.employee.offboarded": {
+      "action": "receive",
+      "x-domain": "payments-and-finance",
+      "channel": {
+        "$ref": "#/channels/identity.employee.offboarded"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/identity.employee.offboarded/messages/event"
+        }
+      ]
+    },
+    "payments-and-finance.receive.parking.exit-authorised": {
+      "action": "receive",
+      "x-domain": "payments-and-finance",
+      "channel": {
+        "$ref": "#/channels/parking.exit-authorised"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/parking.exit-authorised/messages/event"
+        }
+      ]
+    },
+    "payments-and-finance.receive.payment.captured": {
+      "action": "receive",
+      "x-domain": "payments-and-finance",
+      "channel": {
+        "$ref": "#/channels/payment.captured"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/payment.captured/messages/event"
+        }
+      ]
+    },
+    "reporting.receive.booking.confirmed": {
+      "action": "receive",
+      "x-domain": "reporting",
+      "channel": {
+        "$ref": "#/channels/booking.confirmed"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/booking.confirmed/messages/event"
+        }
+      ]
+    },
+    "reporting.receive.content.withdrawn": {
+      "action": "receive",
+      "x-domain": "reporting",
+      "channel": {
+        "$ref": "#/channels/content.withdrawn"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/content.withdrawn/messages/event"
+        }
+      ]
+    },
+    "reporting.receive.delivery.completed": {
+      "action": "receive",
+      "x-domain": "reporting",
+      "channel": {
+        "$ref": "#/channels/delivery.completed"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/delivery.completed/messages/event"
+        }
+      ]
+    },
+    "reporting.receive.funding.reversed": {
+      "action": "receive",
+      "x-domain": "reporting",
+      "channel": {
+        "$ref": "#/channels/funding.reversed"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/funding.reversed/messages/event"
+        }
+      ]
+    },
+    "reporting.receive.parking.exit-authorised": {
+      "action": "receive",
+      "x-domain": "reporting",
+      "channel": {
+        "$ref": "#/channels/parking.exit-authorised"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/parking.exit-authorised/messages/event"
+        }
+      ]
+    },
+    "reporting.receive.ticket.admitted": {
+      "action": "receive",
+      "x-domain": "reporting",
+      "channel": {
+        "$ref": "#/channels/ticket.admitted"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/ticket.admitted/messages/event"
+        }
+      ]
+    },
+    "reporting.receive.visitor.arrival-confirmed": {
+      "action": "receive",
+      "x-domain": "reporting",
+      "channel": {
+        "$ref": "#/channels/visitor.arrival-confirmed"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/visitor.arrival-confirmed/messages/event"
+        }
+      ]
+    },
+    "runner-delivery.receive.identity.employee.offboarded": {
+      "action": "receive",
+      "x-domain": "runner-delivery",
+      "channel": {
+        "$ref": "#/channels/identity.employee.offboarded"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/identity.employee.offboarded/messages/event"
+        }
+      ]
+    },
+    "runner-delivery.receive.identity.grant.revoked": {
+      "action": "receive",
+      "x-domain": "runner-delivery",
+      "channel": {
+        "$ref": "#/channels/identity.grant.revoked"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/identity.grant.revoked/messages/event"
+        }
+      ]
+    },
+    "runner-delivery.receive.order.ready": {
+      "action": "receive",
+      "x-domain": "runner-delivery",
+      "channel": {
+        "$ref": "#/channels/order.ready"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/order.ready/messages/event"
+        }
+      ]
+    },
+    "visitors-and-parcels.receive.identity.employee.offboarded": {
+      "action": "receive",
+      "x-domain": "visitors-and-parcels",
+      "channel": {
+        "$ref": "#/channels/identity.employee.offboarded"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/identity.employee.offboarded/messages/event"
+        }
+      ]
+    },
+    "visitors-and-parcels.receive.identity.grant.revoked": {
+      "action": "receive",
+      "x-domain": "visitors-and-parcels",
+      "channel": {
+        "$ref": "#/channels/identity.grant.revoked"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/identity.grant.revoked/messages/event"
+        }
+      ]
+    },
+    "workplace-services.receive.identity.employee.offboarded": {
+      "action": "receive",
+      "x-domain": "workplace-services",
+      "channel": {
+        "$ref": "#/channels/identity.employee.offboarded"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/identity.employee.offboarded/messages/event"
+        }
+      ]
+    },
+    "workplace-services.receive.identity.grant.revoked": {
+      "action": "receive",
+      "x-domain": "workplace-services",
+      "channel": {
+        "$ref": "#/channels/identity.grant.revoked"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/identity.grant.revoked/messages/event"
+        }
+      ]
+    }
+  }
+}

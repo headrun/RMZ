@@ -1,0 +1,4 @@
+interface:
+  display_name: "RMZ Campus App | Astra"
+  short_description: "RMZ engineering with GPT-6.3 Astra at Extra High"
+  default_prompt: "Use $rmz-astra for this Campus App task and keep the lead and all subagents on GPT-6.3 Astra (xhigh) only."

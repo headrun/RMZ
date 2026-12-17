@@ -1,0 +1,11 @@
+{
+  "extends": "../../../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2023"],
+    "types": [],
+    "skipLibCheck": false,
+    "rootDirs": [".", "node_modules"]
+  },
+  "files": ["node_modules/worker-configuration.d.ts", "cloudflare.mts"],
+  "include": []
+}

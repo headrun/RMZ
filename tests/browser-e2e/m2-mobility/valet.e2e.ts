@@ -1,0 +1,66 @@
+import { expect, fillSecret, test } from '../world.ts';
+import { button, click, exit, paidOnce, path, perform, response, travel } from './actions.ts';
+
+test('PRD-07 employee valet retains custody for a wrong PIN, then returns and bills once at exit @phone', async ({ world }) => {
+  const { page: employee } = await world.login('customer');
+  await travel(employee);
+  await click(employee, 'Valet drop-off');
+  await expect(button(employee, 'Confirm drop-off')).toBeDisabled();
+  await employee.getByRole('checkbox', { name: 'Accept valet terms' }).click();
+  const drop = await perform(employee, 'Confirm drop-off', 'requestValetDropoff');
+  expect(drop).toMatchObject({ state: 'REQUESTED', vehicleId: 'vehicle-a' });
+  const { page: valet } = await world.login('parking-valet', { duty: 'Valet' });
+  await click(valet, 'Check plate for ' + drop.vehicleId);
+  const identity = await perform(valet, 'Vehicle A', 'identifyParkingVehicle');
+  expect(identity.vehicleId).toEqual(drop.vehicleId);
+  await valet.getByLabel('Select bay bay-c on B1', { exact: true }).click();
+  const ticket = await perform(valet, 'Take valet custody', 'openParkingSession');
+  expect(ticket).toMatchObject({ vehicleId: drop.vehicleId, bayId: 'bay-c', payer: 'EMPLOYEE',
+    service: { mode: 'VALET', custody: { state: 'PARKED' } } });
+  await expect(valet.getByText(/Keys in custody/)).toBeVisible();
+
+  await employee.bringToFront();
+  await click(employee, 'Refresh drop-offs');
+  await click(employee, /^View valet parking/);
+  const request = await perform(employee, 'Request valet return', 'requestValetReturn', ticket.id);
+  expect(request.service).toMatchObject({ mode: 'VALET', custody: { state: 'REQUESTED' } });
+  await expect(employee.getByText(/The return PIN will be available/)).toBeVisible();
+  await expect(button(employee, 'Show return PIN')).toHaveCount(0);
+  await expect(button(employee, 'Request valet return')).toHaveCount(0);
+  await valet.bringToFront();
+  await click(valet, 'Retrieve · ' + ticket.bayId);
+  const field = valet.getByLabel('Owner PIN', { exact: true });
+  await expect(field).toHaveCount(0);
+  const ready = await perform(valet, 'Mark vehicle ready', 'markValetReady', ticket.id);
+  expect(ready.service).toMatchObject({ custody: { readyAt: expect.any(String) } });
+  await employee.bringToFront();
+  await click(employee, 'Show return PIN');
+  const display = employee.getByText(/^\d{6}$/);
+  const pin = await display.innerText().catch(() => { throw new Error('Missing private return PIN'); });
+  await fillSecret(field, ((Number(pin[0]) + 1) % 10) + pin.slice(1));
+  const verify = 'Verify PIN and return';
+  world.expectHTTP(valet, 403, new RegExp(path('returnValetVehicle', ticket.id) + '$'));
+  const [declined] = await Promise.all([response(valet, 'returnValetVehicle', ticket.id), click(valet, verify)]);
+  expect(declined.status()).toBe(403);
+  await expect(valet.getByText(/Return declined/)).toBeVisible();
+  expect(await field.inputValue() === '').toBe(true);
+  await expect(button(employee, 'Hide return PIN')).toBeVisible();
+  await fillSecret(field, pin);
+  const done = await perform(valet, verify, 'returnValetVehicle', ticket.id);
+  expect(done.service).toMatchObject({ mode: 'VALET', custody: { state: 'RETURNED' } });
+  await expect(valet.getByText('Return confirmed', { exact: true })).toBeVisible();
+  await expect(field).toHaveCount(0);
+  await expect(employee.getByText('Returned', { exact: true }).first()).toBeVisible();
+  await expect(display).toHaveCount(0);
+
+  await click(valet, 'Lock & hand over');
+  await expect(valet.getByLabel('Work email')).toBeVisible();
+  const { page: lane } = await world.login('parking-valet', { duty: 'Parking' });
+  await exit(lane, 'Vehicle A', ticket);
+  await expect(lane.getByText('Departure verified · ' + ticket.bayId)).toBeVisible();
+  const receipt = await paidOnce(world, ticket, 8000, 'FASTAG');
+  await expect(lane.getByText('Receipt ' + receipt)).toBeVisible();
+  await click(employee, 'Refresh parking');
+  await expect(employee.getByText(receipt, { exact: true })).toBeVisible();
+  await expect(button(employee, 'View receipt')).toBeVisible();
+});

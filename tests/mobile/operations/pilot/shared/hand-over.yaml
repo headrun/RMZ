@@ -1,0 +1,14 @@
+appId: ${PILOT_APP}
+---
+- scrollUntilVisible:
+    element: '${HANDOVER}'
+    direction: UP
+- tapOn: '${HANDOVER}'
+# Prove the form is available again before restarting. A relaunch must not
+# hide a failed explicit handover or recover the previous operator's screen.
+- runFlow: signed-out.yaml
+- stopApp
+- launchApp:
+    permissions:
+      all: deny
+- runFlow: signed-out.yaml

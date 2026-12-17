@@ -1,0 +1,22 @@
+{
+  "name": "@rmz/notifications",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@rmz/contracts": "workspace:*",
+    "@rmz/service-runtime": "workspace:*",
+    "@rmz/db-core": "workspace:*",
+    "fastify": "5.12.9",
+    "@rmz/event-store": "workspace:*",
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "@types/pg": "8.23.1"
+  }
+}

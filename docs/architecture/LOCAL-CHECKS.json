@@ -1,0 +1,505 @@
+{
+  "createdAt": "2026-12-15T20:28:39.534Z",
+  "scope": "Synthetic local software checks. No hosted verification, physical reports, sign-off or promotion.",
+  "source": {
+    "fileCount": 831,
+    "sha256": "93d788f2613e3b179d13761503ffd1520c52d00e5b73ff78d385a99c42b7e031",
+    "lockfile": "52bb3fb97fb925a5d5c90551804efaf518f0318900ae7cd686a9a6e620f6db30",
+    "note": "Working tree including untracked files. SHA-256 of sorted LF-terminated records, each with SHA-256 of file contents, two spaces and its repository-relative path. Includes apps, services, packages, tests, tools, specs, infra and root manifests and build configurations. No ignored files or Git attestation."
+  },
+  "runtime": {
+    "node": "24.10.0",
+    "packageManager": "pnpm@11.25.0",
+    "postgres": "16.14"
+  },
+  "automated": {
+    "finalTypeAndLintRecheck": "passed after last service edits",
+    "workspacesTypechecked": 43,
+    "groups": {
+      "test:standards": [
+        45
+      ],
+      "test": [
+        11
+      ],
+      "test:services": [
+        81
+      ],
+      "test:ownership": [
+        8
+      ],
+      "test:specs": [
+        25,
+        66
+      ],
+      "test:packaging": [
+        3,
+        26
+      ]
+    },
+    "vitest": 1016,
+    "jest": 121,
+    "lines": [
+      {
+        "root": "apps/mobile/employee",
+        "covered": 559,
+        "total": 678,
+        "percent": "82.45"
+      },
+      {
+        "root": "apps/web/tenant-portal",
+        "covered": 453,
+        "total": 511,
+        "percent": "88.65"
+      },
+      {
+        "root": "apps/mobile/facilities",
+        "covered": 180,
+        "total": 202,
+        "percent": "89.11"
+      },
+      {
+        "root": "apps/mobile/parking-valet",
+        "covered": 261,
+        "total": 290,
+        "percent": "90.00"
+      },
+      {
+        "root": "apps/mobile/delivery-runner",
+        "covered": 192,
+        "total": 211,
+        "percent": "91.00"
+      },
+      {
+        "root": "apps/mobile/front-office",
+        "covered": 280,
+        "total": 304,
+        "percent": "92.11"
+      },
+      {
+        "root": "apps/mobile/security",
+        "covered": 270,
+        "total": 292,
+        "percent": "92.47"
+      },
+      {
+        "root": "packages/platform-runtime",
+        "covered": 121,
+        "total": 129,
+        "percent": "93.80"
+      },
+      {
+        "root": "apps/web/partner-portal",
+        "covered": 465,
+        "total": 495,
+        "percent": "93.94"
+      },
+      {
+        "root": "apps/web/rmz-portal",
+        "covered": 871,
+        "total": 911,
+        "percent": "95.61"
+      },
+      {
+        "root": "apps/web/visitor",
+        "covered": 588,
+        "total": 612,
+        "percent": "96.08"
+      },
+      {
+        "root": "services/identity-and-tenancy",
+        "covered": 1165,
+        "total": 1203,
+        "percent": "96.84"
+      },
+      {
+        "root": "packages/employee-journeys",
+        "covered": 886,
+        "total": 911,
+        "percent": "97.26"
+      },
+      {
+        "root": "services/food-ordering",
+        "covered": 743,
+        "total": 761,
+        "percent": "97.63"
+      },
+      {
+        "root": "packages/api-clients",
+        "covered": 331,
+        "total": 339,
+        "percent": "97.64"
+      },
+      {
+        "root": "services/bookings",
+        "covered": 499,
+        "total": 510,
+        "percent": "97.84"
+      },
+      {
+        "root": "services/notifications",
+        "covered": 369,
+        "total": 376,
+        "percent": "98.14"
+      },
+      {
+        "root": "services/api-edge-bff",
+        "covered": 282,
+        "total": 286,
+        "percent": "98.60"
+      },
+      {
+        "root": "services/reporting",
+        "covered": 482,
+        "total": 488,
+        "percent": "98.77"
+      },
+      {
+        "root": "packages/connectors/commerce",
+        "covered": 481,
+        "total": 487,
+        "percent": "98.77"
+      },
+      {
+        "root": "services/mobility",
+        "covered": 748,
+        "total": 753,
+        "percent": "99.34"
+      },
+      {
+        "root": "packages/connectors/campus",
+        "covered": 389,
+        "total": 391,
+        "percent": "99.49"
+      },
+      {
+        "root": "services/payments-and-finance",
+        "covered": 926,
+        "total": 930,
+        "percent": "99.57"
+      },
+      {
+        "root": "services/workplace-services",
+        "covered": 557,
+        "total": 559,
+        "percent": "99.64"
+      },
+      {
+        "root": "packages/service-runtime",
+        "covered": 273,
+        "total": 274,
+        "percent": "99.64"
+      },
+      {
+        "root": "packages/db-core",
+        "covered": 335,
+        "total": 336,
+        "percent": "99.70"
+      },
+      {
+        "root": "services/content-and-community",
+        "covered": 352,
+        "total": 353,
+        "percent": "99.72"
+      },
+      {
+        "root": "services/access-and-safety",
+        "covered": 660,
+        "total": 660,
+        "percent": "100.00"
+      },
+      {
+        "root": "services/events",
+        "covered": 388,
+        "total": 388,
+        "percent": "100.00"
+      },
+      {
+        "root": "services/runner-delivery",
+        "covered": 357,
+        "total": 357,
+        "percent": "100.00"
+      },
+      {
+        "root": "services/visitors-and-parcels",
+        "covered": 623,
+        "total": 623,
+        "percent": "100.00"
+      },
+      {
+        "root": "packages/connectors/messaging",
+        "covered": 182,
+        "total": 182,
+        "percent": "100.00"
+      },
+      {
+        "root": "packages/device-adapters",
+        "covered": 72,
+        "total": 72,
+        "percent": "100.00"
+      },
+      {
+        "root": "packages/mobile-scanner-nfc-wallet",
+        "covered": 54,
+        "total": 54,
+        "percent": "100.00"
+      },
+      {
+        "root": "packages/auth-rbac",
+        "covered": 125,
+        "total": 125,
+        "percent": "100.00"
+      },
+      {
+        "root": "packages/events",
+        "covered": 138,
+        "total": 138,
+        "percent": "100.00"
+      },
+      {
+        "root": "packages/observability",
+        "covered": 138,
+        "total": 138,
+        "percent": "100.00"
+      },
+      {
+        "root": "packages/web-ui",
+        "covered": 46,
+        "total": 46,
+        "percent": "100.00"
+      }
+    ],
+    "componentFloor": 80
+  },
+  "contracts": {
+    "operations": 212,
+    "paths": 197,
+    "reads": 98,
+    "commands": 114,
+    "events": 14,
+    "subscriptions": 48
+  },
+  "integrations": {
+    "databaseSuites": 24,
+    "guestJourneys": {
+      "limitedAfterCheckout": [
+        "claim",
+        "order",
+        "valet return",
+        "parking settlement"
+      ],
+      "limits": "Database pools reopened with simulated adapters preserved. Portal and SDK integration checks ran separately. Active visitor parking still needs an authenticated end-to-end portal run."
+    },
+    "publicPermissionsCommitted": {
+      "access-and-safety": 18,
+      "bookings": 9,
+      "content-and-community": 14,
+      "events": 11,
+      "food-ordering": 13,
+      "identity-and-tenancy": 24,
+      "mobility": 24,
+      "notifications": 8,
+      "payments-and-finance": 21,
+      "reporting": 8,
+      "runner-delivery": 11,
+      "visitors-and-parcels": 23,
+      "workplace-services": 27
+    },
+    "restoredApplications": [
+      {
+        "service": "access-and-safety",
+        "rows": 11,
+        "populated": 4
+      },
+      {
+        "service": "bookings",
+        "rows": 20,
+        "populated": 7
+      },
+      {
+        "service": "content-and-community",
+        "rows": 9,
+        "populated": 5
+      },
+      {
+        "service": "events",
+        "rows": 10,
+        "populated": 7
+      },
+      {
+        "service": "food-ordering",
+        "rows": 45,
+        "populated": 9
+      },
+      {
+        "service": "identity-and-tenancy",
+        "rows": 21,
+        "populated": 5
+      },
+      {
+        "service": "mobility",
+        "rows": 33,
+        "populated": 4
+      },
+      {
+        "service": "notifications",
+        "rows": 7,
+        "populated": 4
+      },
+      {
+        "service": "payments-and-finance",
+        "rows": 24,
+        "populated": 8
+      },
+      {
+        "service": "reporting",
+        "rows": 13,
+        "populated": 6
+      },
+      {
+        "service": "runner-delivery",
+        "rows": 13,
+        "populated": 5
+      },
+      {
+        "service": "visitors-and-parcels",
+        "rows": 13,
+        "populated": 4
+      },
+      {
+        "service": "workplace-services",
+        "rows": 57,
+        "populated": 4
+      }
+    ],
+    "privateDatabaseAccess": {
+      "allowed": 13,
+      "foreignDenied": 156,
+      "maintenanceDenied": 26
+    },
+    "structuralRestore": {
+      "databases": 13,
+      "tables": 178,
+      "policies": 646,
+      "seeded": 29,
+      "rows": 61,
+      "decryptedReads": 39
+    },
+    "databaseChecks": [
+      "packages/db-core/tests/postgres.integration.ts",
+      "packages/db-core/tests/provision.integration.ts",
+      "packages/events/tests/postgres.integration.ts",
+      "packages/service-runtime/tests/postgres.integration.ts",
+      "services/identity-and-tenancy/tests/postgres.integration.ts",
+      "services/visitors-and-parcels/tests/postgres.integration.ts",
+      "services/notifications/tests/postgres.integration.ts",
+      "tests/postgres/run.ts",
+      "tests/journeys/visitor-durable.integration.ts",
+      "tests/journeys/visitor-restart.integration.ts",
+      "tests/journeys/access-restart.integration.ts",
+      "tests/integration/booking-restart.integration.ts",
+      "tests/integration/employee-booking.integration.ts",
+      "tests/integration/guest-claim.integration.ts",
+      "tests/integration/guest-order.integration.ts",
+      "tests/integration/guest-parking.integration.ts",
+      "tests/integration/commerce-restart.integration.ts",
+      "tests/integration/admission-restart.integration.ts",
+      "tests/integration/parking-restart.integration.ts",
+      "tests/integration/analytics-restart.integration.ts",
+      "tests/migration/identity-restart.integration.ts",
+      "tests/platform/boot.integration.ts",
+      "tests/recovery/validate.mjs",
+      "tests/durable-recovery/run.ts"
+    ],
+    "migration": {
+      "syntheticRows": 4000,
+      "skipped": 12,
+      "queued": 3988,
+      "sent": 0
+    },
+    "terraformMockPlans": 9,
+    "liveProviderAttempts": 0,
+    "performanceFixture": {
+      "attempted": 12,
+      "succeeded": 12,
+      "failures": 0,
+      "errorFraction": 0,
+      "allP95Ms": 80.16266699999983,
+      "successP95Ms": 80.16266699999983,
+      "dispatched": 12,
+      "internalP95Ms": 13.687374999999975,
+      "overLatencyTarget": 0
+    }
+  },
+  "web": {
+    "browserRecovery": "local Chromium passed",
+    "scratchBuilds": 4,
+    "earlierPreview": "../../outputs/RMZ-Wave-2-Previews/results.json"
+  },
+  "mobile": {
+    "doctorPasses": 6,
+    "prebuildPasses": 6,
+    "exports": 11,
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "employeeBrowserTests": 5,
+    "apps": [
+      {
+        "app": "delivery-runner",
+        "sdk": "58.1.3",
+        "device": "physical-phone",
+        "fingerprint": "4c506097ce97be578f22919055cb885f500fd203e3655c54f95f999aa1b25b21",
+        "developmentEvidenceRequired": true
+      },
+      {
+        "app": "employee",
+        "sdk": "58.1.3",
+        "device": "physical-phone",
+        "fingerprint": "e4533b2a3e7ec06d2f2d4e4aa0256a562960558b7ad4dd01183aa2060b32a8c0",
+        "developmentEvidenceRequired": false
+      },
+      {
+        "app": "facilities",
+        "sdk": "58.1.3",
+        "device": "physical-tablet",
+        "fingerprint": "a2289463e6e2b33f7b2ae72138a2fdf1261d9412e0091dc846b71865d95ec80e",
+        "developmentEvidenceRequired": true
+      },
+      {
+        "app": "front-office",
+        "sdk": "58.1.3",
+        "device": "physical-tablet",
+        "fingerprint": "0cd7c8a460929e33cb429b1b8c453b2302f2df497ef9f4dc2bcc5c9ffdff5a03",
+        "developmentEvidenceRequired": true
+      },
+      {
+        "app": "parking-valet",
+        "sdk": "58.1.3",
+        "device": "physical-tablet",
+        "fingerprint": "42c1f3d3eadd31fae92e87cd24453da8f99c2c0768ec2ed076e5b5a112801036",
+        "developmentEvidenceRequired": true
+      },
+      {
+        "app": "security",
+        "sdk": "58.1.3",
+        "device": "physical-tablet",
+        "fingerprint": "94d671a1c166b57acdfa95249e94c514a4c17e0ff700d4393a50a4122f200cdd",
+        "developmentEvidenceRequired": true
+      }
+    ]
+  },
+  "gates": {
+    "ciSoftware": "passed",
+    "check": "blocked",
+    "ciVerify": "blocked",
+    "reason": "Missing trusted physical iOS and Android development reports. First required report is delivery-runner.json.",
+    "ciRelease": "not run",
+    "productionAcceptance": "unverified",
+    "casesAwaitingEvidence": 102,
+    "independentReview": "partial",
+    "migration": "empty-database installer only",
+    "employee": "design preview and controllers separate"
+  }
+}

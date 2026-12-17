@@ -1,0 +1,117 @@
+{
+  "projectId": "rmz-campus-dev",
+  "projectNumber": "218364061932",
+  "region": "asia-south1",
+  "environment": "development",
+  "syntheticDataOnly": true,
+  "apps": [
+    {
+      "os": "android",
+      "displayName": "RMZ Employee Dev",
+      "packageName": "dev.rmzcampus.employee",
+      "appId": "1:218364061932:android:87d4efb70b2c02197a9dc9",
+      "state": "ACTIVE"
+    },
+    {
+      "os": "ios",
+      "displayName": "RMZ Employee Dev",
+      "bundleId": "dev.rmzcampus.employee",
+      "appId": "1:218364061932:ios:f6a85c7ee82d26f97a9dc9",
+      "state": "ACTIVE"
+    },
+    {
+      "os": "android",
+      "displayName": "RMZ Security Dev",
+      "packageName": "dev.rmzcampus.security",
+      "appId": "1:218364061932:android:9b313450456bb1d97a9dc9",
+      "state": "ACTIVE"
+    },
+    {
+      "os": "ios",
+      "displayName": "RMZ Security Dev",
+      "bundleId": "dev.rmzcampus.security",
+      "appId": "1:218364061932:ios:1463cd25bf460c337a9dc9",
+      "state": "ACTIVE"
+    },
+    {
+      "os": "android",
+      "displayName": "RMZ Parking & Valet Dev",
+      "packageName": "dev.rmzcampus.parkingvalet",
+      "appId": "1:218364061932:android:3ad9f0550bed0e677a9dc9",
+      "state": "ACTIVE"
+    },
+    {
+      "os": "ios",
+      "displayName": "RMZ Parking & Valet Dev",
+      "bundleId": "dev.rmzcampus.parkingvalet",
+      "appId": "1:218364061932:ios:132416d5ba8331247a9dc9",
+      "state": "ACTIVE"
+    },
+    {
+      "os": "android",
+      "displayName": "RMZ Delivery Runner Dev",
+      "packageName": "dev.rmzcampus.deliveryrunner",
+      "appId": "1:218364061932:android:c06f2ee2917c49b97a9dc9",
+      "state": "ACTIVE"
+    },
+    {
+      "os": "ios",
+      "displayName": "RMZ Delivery Runner Dev",
+      "bundleId": "dev.rmzcampus.deliveryrunner",
+      "appId": "1:218364061932:ios:0c601be37df73ba97a9dc9",
+      "state": "ACTIVE"
+    },
+    {
+      "os": "android",
+      "displayName": "RMZ Facilities Dev",
+      "packageName": "dev.rmzcampus.facilities",
+      "appId": "1:218364061932:android:fdf29c5f6c00c9dc7a9dc9",
+      "state": "ACTIVE"
+    },
+    {
+      "os": "ios",
+      "displayName": "RMZ Facilities Dev",
+      "bundleId": "dev.rmzcampus.facilities",
+      "appId": "1:218364061932:ios:977a7f5f611dcf0c7a9dc9",
+      "state": "ACTIVE"
+    },
+    {
+      "os": "android",
+      "displayName": "RMZ Front Office Dev",
+      "packageName": "dev.rmzcampus.frontoffice",
+      "appId": "1:218364061932:android:7d832a3c5ba8b9e87a9dc9",
+      "state": "ACTIVE"
+    },
+    {
+      "os": "ios",
+      "displayName": "RMZ Front Office Dev",
+      "bundleId": "dev.rmzcampus.frontoffice",
+      "appId": "1:218364061932:ios:34592335988630397a9dc9",
+      "state": "ACTIVE"
+    },
+    {
+      "os": "web",
+      "displayName": "RMZ Admin Portal Dev",
+      "appId": "1:218364061932:web:d60ee853fd2150587a9dc9",
+      "state": "ACTIVE"
+    },
+    {
+      "os": "web",
+      "displayName": "RMZ Tenant Portal Dev",
+      "appId": "1:218364061932:web:be1e0229a06471587a9dc9",
+      "state": "ACTIVE"
+    },
+    {
+      "os": "web",
+      "displayName": "RMZ Partner Portal Dev",
+      "appId": "1:218364061932:web:3f7f306769787a087a9dc9",
+      "state": "ACTIVE"
+    },
+    {
+      "os": "web",
+      "displayName": "RMZ Visitor Website Dev",
+      "appId": "1:218364061932:web:70a19be9d1b66e7a7a9dc9",
+      "state": "ACTIVE"
+    }
+  ]
+}

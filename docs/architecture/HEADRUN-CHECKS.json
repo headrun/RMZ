@@ -1,0 +1,264 @@
+{
+  "environment": "Headrun evaluation only",
+  "verifiedAt": "2026-12-16T04:04:17.969Z",
+  "routes": {
+    "admin": "https://rmz.headrun.ai/admin",
+    "customer": "https://rmz.headrun.ai/customer",
+    "delivery-runner": "https://rmz.headrun.ai/delivery-runner",
+    "facilities": "https://rmz.headrun.ai/facilities",
+    "front-office": "https://rmz.headrun.ai/front-office",
+    "parking-valet": "https://rmz.headrun.ai/parking-valet",
+    "partner": "https://rmz.headrun.ai/partner",
+    "security": "https://rmz.headrun.ai/security",
+    "tenant": "https://rmz.headrun.ai/tenant",
+    "visitor": "https://rmz.headrun.ai/visitor"
+  },
+  "footprint": {
+    "at": "2026-12-16T03:43:51.253Z",
+    "project": "rmz-headrun-pilot",
+    "region": "asia-south1",
+    "revision": "rmz-pilot-to-b5ecb7c47",
+    "digest": "sha256:983125305787a6d1768f5f305c24bb31a38f4b2f7d1caca3bb810e157e2def4a",
+    "traffic": 100,
+    "max": 1,
+    "pg": "POSTGRES_16",
+    "tier": "db-g1-small",
+    "storageGB": "10",
+    "ha": "ZONAL",
+    "connector": "REQUIRED",
+    "networks": 0,
+    "databases": 14,
+    "runtimeLogins": 14,
+    "backupRegion": "asia-south1",
+    "pitrDays": 7,
+    "backupCount": 7,
+    "secretCount": 3,
+    "infrastructureBaselineAt": "2026-12-16T00:03:44.564Z"
+  },
+  "artifact": {
+    "archiveSha256": "b5ecb7c4761d1fa7ff845da2f42fd3591766b29ac7eac41d44b7f3e07d331da7",
+    "cloudBuildId": "9593b821-a2df-459b-a032-a120dde8dc21",
+    "manifestSha256": {
+      "admin": "688ba5b59250d2f680d62e3975252d9e355f0b9c6b2e2bf89dc4f7201295ddac",
+      "customer": "1608ebeb05dca44b852b1f379f91bb2e828c17afa2c1f2c67dbbeaaac0101917",
+      "delivery-runner": "f2c929dc7a730624124a3ddb4bcf4e0a1cb5698f9182cf3572806f84a61a6fdf",
+      "facilities": "8a5960b0ac6d04ac0f151d7f8071f810f8e5cf65f97ffb2214743ce6aed9acf9",
+      "front-office": "502edc6da05a857f37c88556bcdcbe80ee35ba092745478f82f576369d4351b8",
+      "parking-valet": "92c6c790bc9b4f26d3b7ffaddadfe969346ae0035d8a19264982239535cb0da2",
+      "partner": "eeab45973d9de5f86f30edaf3618b94e344b60db4f93ace003afe52eeedb54d6",
+      "security": "54211166f5015a871e1e5a24461b568f0c6d0fccb755aa0ae8e63d2e92a3570c",
+      "tenant": "859aed2805de818df43a667b1ed47d439cbc216f0e3188ca5b3e93127dad56f0",
+      "visitor": "aaf2a8e5f5eb310492117a1863d6c3779780f64e0f0c32e4341ae73ae8836e5e"
+    },
+    "sourceInventory": {
+      "sha256": "d50495206e8f306ec5d8b96f87860f0f72774f904446c4be2e092b94da91c787",
+      "definition": "SHA-256 of release-inventory.txt containing 1,251 file checksums from the frozen browser evaluation source. The archive identifies the shipped package."
+    },
+    "configuredSecretScan": "passed",
+    "workerVersion": "71b2f416-f572-48df-beba-61889e4265c7",
+    "priorRevision": "rmz-pilot-w3-5b4d3dd5a",
+    "preUpgradeRevision": "rmz-pilot-00004-5sl",
+    "authMigration": {
+      "archiveSha256": "67acf0c11251edaad0c6b6a34372ac93bee53e618ec08ac4d2c691c001b30f05",
+      "imageDigest": "sha256:809a0f225233f53c375ba5fb49fd8484f0af8ff73a81b0e0ccf25643a60bb081",
+      "scope": "pilot_auth only. No reinstall of the thirteen service databases.",
+      "rehearsal": "Four upgrade tests including an interrupted DDL rollback, populated upgrade, old reader and repeated inspection.",
+      "hostedChecks": [
+        "pending",
+        "upgraded",
+        "current"
+      ],
+      "backup": "Automated regional backup recorded successful before the change. Restore tested locally only.",
+      "appliedInEarlierRelease": true
+    }
+  },
+  "publicChecks": {
+    "loginPages": 10,
+    "signedOutContextsDenied": 10,
+    "signedOutAppScriptsDenied": 10,
+    "untrustedCloudRunOrigin": 404,
+    "currentEntryScript": "matched build",
+    "authenticatedLiveRegistration": "No new registration. Existing evaluator completed portal-specific sign-in on all ten portals, including Admin and Tenant MFA.",
+    "email": {
+      "at": "2026-12-16T04:04:17.969Z",
+      "status": "Verified in the evaluator inbox",
+      "scope": "All ten portal sign-ins, with an additional Admin sign-in after idle expiry. No employee invitation sent."
+    },
+    "guestLanding": "Earlier revision only. This rehearsal checked an already checked-in evaluator visit.",
+    "independentColleagueMail": "not verified on the public hostname",
+    "firstTenantNomineeConfigured": false,
+    "evaluator": {
+      "from": "2026-12-16T03:43:51.253Z",
+      "through": "2026-12-16T04:04:17.969Z",
+      "successfulPortals": [
+        "admin",
+        "customer",
+        "delivery-runner",
+        "facilities",
+        "front-office",
+        "parking-valet",
+        "partner",
+        "security",
+        "tenant",
+        "visitor"
+      ],
+      "otherRevisionsInSelectedRequests": 0,
+      "importSupportRequested": 1,
+      "importSupportAccepted": 1,
+      "originalOutcome": "Unconfirmed. The Admin session accepted review responsibility. Do not replay.",
+      "newPracticePreviews": 1,
+      "previewReadbacks": 1,
+      "confirmations": 0,
+      "ready": 1,
+      "issues": 0
+    }
+  },
+  "localEvaluation": {
+    "browser": 44,
+    "crossPortal": 12,
+    "postgres": 81,
+    "clientAndBuildTests": 40,
+    "vitest": 274,
+    "jest": 147,
+    "strictPilotTypeScript": "passed",
+    "pilotLint": "passed",
+    "routeCoverage": "All ten exported portals on disposable PostgreSQL with synthetic mail. Additional browser checks include intercepted responses. The journey suite uses separate local browser contexts and per-scenario databases.",
+    "journeys": [
+      "private report and completion photos travel between requester and assigned Facilities technician",
+      "Employee checkout and Partner Café collection share one funded pickup order",
+      "Employee tracks a repair through Front Office assignment, Facilities proof and requester feedback",
+      "Visitor QR check-in at Front Office renews the same visit and checkout retires the pass",
+      "Site approval requires a fresh email sign-in and isolates each employee’s records and test SOS",
+      "Site administrator appoints a separate MFA tenant administrator who can end an active employment",
+      "Named partners publish an offer and paid event, collect one order and reconcile admission and daily sales",
+      "Reception matches a member’s lost report, takes custody, verifies their claim and records one return",
+      "Employee desk order stays open across failed delivery and runner custody transfer, then completes once",
+      "Employee sees the on-duty guard acknowledge the same one-tap test SOS without a location",
+      "A named guard acknowledges an employee SOS, then loses duty access while both employees keep Customer",
+      "Employee and valet retain custody on an incorrect PIN, then confirm one return and clear the vehicle"
+    ]
+  },
+  "scopeNotes": {
+    "browser": "Public signed-out checks ran separately from the live evaluator walkthrough in Chrome. SOS and Visitor used existing records. The new preview, simulated desk order, repair and simulated valet return were verified across the participating portals.",
+    "accounts": "The hosted tenant is headrun at headrun-pilot. Independent employee access requires eligibility or site approval. The two-tenant and two-campus checks used synthetic data.",
+    "property": "A held release candidate revealed staff-filed summaries in a personal account with the same principal. Before promotion the service was changed to require the original filing receipt and role. Named staff and Customer isolation were checked in local PostgreSQL.",
+    "external": "Payments, gate actions, emergency dispatch and operational provider delivery remain simulations. No external service result or native device sign-off inferred.",
+    "guest": "One-use links are shared manually. Checkout immediately retires entry. Outstanding service permissions are checked separately.",
+    "rollback": "The prior writer does not honor an accepted import review. Preserve the case, journal, audit and data. Never restore or split traffic with that writer while it can execute the unresolved operation. Use a reviewed compatible build.",
+    "baseline": "Infrastructure fields other than the revision, digest and traffic describe the earlier unchanged infrastructure. Design review, auth migration and local timing belong to the earlier baseline."
+  },
+  "designReview": {
+    "basis": "Source review of the original 53 partial or missing interactions across the two account types. Includes workspace-only examples.",
+    "localUI": 2,
+    "serviceBacked": 28,
+    "simulationOrPreview": 23,
+    "phaseTwo": 3
+  },
+  "software": {
+    "command": "pnpm ci:software",
+    "result": "passed",
+    "restrictedTests": 81,
+    "vitest": 1158,
+    "jest": 187,
+    "lineCoverageScopes": 38,
+    "minimumLineCoveragePercent": 82.63,
+    "postgres": 24,
+    "restoredServices": 13,
+    "expo": {
+      "ios": 6,
+      "android": 6
+    },
+    "web": 4,
+    "installedDeviceEvidence": false
+  },
+  "priorBaseline": {
+    "revision": "rmz-pilot-00004-5sl",
+    "postgres": 42,
+    "browser": 37,
+    "crossPortal": 6
+  },
+  "gates": {
+    "check": "blocked pending trusted physical device evidence",
+    "ciVerify": "blocked pending trusted physical device evidence",
+    "ciRelease": "blocked pending trusted physical device evidence",
+    "production": "RMZ production unchanged. Headrun evaluation only.",
+    "acceptance": "102 cases open. No live provider, installed-device or RMZ approval inferred."
+  },
+  "localTiming": {
+    "mode": "local-injection",
+    "groups": 3,
+    "batchSize": 4,
+    "elapsedMs": 148.17687499999988,
+    "attemptsPerSecond": 80.98429663872996,
+    "total": {
+      "attempted": 12,
+      "succeeded": 12,
+      "failures": 0,
+      "errorFraction": 0,
+      "allP95Ms": 69.9548749999999,
+      "successP95Ms": 69.9548749999999,
+      "dispatched": 12,
+      "internalP95Ms": 6.588958999999932,
+      "overLatencyTarget": 0
+    },
+    "journeys": [
+      {
+        "journey": "gateDecision",
+        "targetMs": 300,
+        "attempted": 3,
+        "succeeded": 3,
+        "failures": 0,
+        "errorFraction": 0,
+        "allP95Ms": 67.26679200000012,
+        "successP95Ms": 67.26679200000012,
+        "dispatched": 3,
+        "internalP95Ms": 1.841957999999977,
+        "overLatencyTarget": 0
+      },
+      {
+        "journey": "routineRead",
+        "targetMs": 500,
+        "attempted": 3,
+        "succeeded": 3,
+        "failures": 0,
+        "errorFraction": 0,
+        "allP95Ms": 28.50041599999986,
+        "successP95Ms": 28.50041599999986,
+        "dispatched": 3,
+        "internalP95Ms": 2.238083000000188,
+        "overLatencyTarget": 0
+      },
+      {
+        "journey": "orderSubmission",
+        "targetMs": 1000,
+        "attempted": 3,
+        "succeeded": 3,
+        "failures": 0,
+        "errorFraction": 0,
+        "allP95Ms": 68.68025000000011,
+        "successP95Ms": 68.68025000000011,
+        "dispatched": 3,
+        "internalP95Ms": 6.588958999999932,
+        "overLatencyTarget": 0
+      },
+      {
+        "journey": "bookingSubmission",
+        "targetMs": 1000,
+        "attempted": 3,
+        "succeeded": 3,
+        "failures": 0,
+        "errorFraction": 0,
+        "allP95Ms": 69.9548749999999,
+        "successP95Ms": 69.9548749999999,
+        "dispatched": 3,
+        "internalP95Ms": 2.4012500000001182,
+        "overLatencyTarget": 0
+      }
+    ],
+    "statuses": {
+      "200": 12
+    },
+    "baselineRevision": "rmz-pilot-w3-5b4d3dd5a",
+    "baselineRecordedAt": "2026-12-16T00:04:03.118Z"
+  }
+}

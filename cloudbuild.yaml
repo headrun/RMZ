@@ -1,0 +1,53 @@
+# Point the protected PR trigger at this file. Tags always run the release gate.
+# No publishing, signing or deployment steps. See docs/CI.md.
+substitutions:
+  _TARGET: verify
+  _EVIDENCE_BUCKET: ''
+steps:
+  - id: read-device-reports
+    name: gcr.io/google.com/cloudsdktool/google-cloud-cli:slim
+    entrypoint: bash
+    env:
+      - 'EVIDENCE_BUCKET=${_EVIDENCE_BUCKET}'
+      - 'REVISION=$COMMIT_SHA'
+    args:
+      - -euc
+      - |
+        if [[ -n "$$EVIDENCE_BUCKET" ]]; then
+          [[ "$$EVIDENCE_BUCKET" =~ ^[a-z0-9][a-z0-9._-]+$ ]] || exit 2
+          [[ "$$REVISION" =~ ^[a-f0-9]{40}$ ]] || exit 2
+          gcloud storage cp "gs://$$EVIDENCE_BUCKET/$$REVISION/*.json" /rmz-evidence/
+        fi
+    volumes:
+      - {name: reviewed-reports, path: /rmz-evidence}
+  - id: node-toolchain
+    name: node:24.10.0-bookworm
+    entrypoint: bash
+    args: ['-euc', 'cp -a /usr/local/. /rmz-node/']
+    volumes:
+      - {name: node-toolchain, path: /rmz-node}
+  - id: rmz-engineering
+    name: postgres:16.14-bookworm
+    entrypoint: bash
+    args:
+      - -euc
+      - |
+        cp -a /rmz-node/. /usr/local/
+        exec bash tools/ci/cloud-build.sh "$$@"
+      - bash
+      - '${_TARGET}'
+      - '$TAG_NAME'
+    env:
+      - 'CI=1'
+      - 'EXPO_NO_TELEMETRY=1'
+      - 'TURBO_TELEMETRY_DISABLED=1'
+      - 'RMZ_DEVICE_EVIDENCE_DIR=/rmz-evidence'
+      - 'RMZ_POSTGRES_BUILD=1'
+      - 'PG16_BIN=/usr/lib/postgresql/16/bin'
+      - 'RMZ_PG_BIN=/usr/lib/postgresql/16/bin'
+    volumes:
+      - {name: reviewed-reports, path: /rmz-evidence}
+      - {name: node-toolchain, path: /rmz-node}
+timeout: 2700s
+options:
+  logging: CLOUD_LOGGING_ONLY

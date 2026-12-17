@@ -1,0 +1,75 @@
+# A03 · W-18, W-17 · PRD 6–9, 42 · two distinct employees at parking-a
+appId: dev.rmzcampus.parkingvalet
+env:
+  PILOT_APP: dev.rmzcampus.parkingvalet
+  PILOT_TITLE: Parking & Valet
+  COVER: Tablet locked
+  DUTY_ACTION: Verify duty
+  HANDOVER: Lock & hand over
+  WORK_UI: 'Parking lane|Valet desk|Lock & hand over|Read plate|Check EV charging|EV charging|Retrievals & handovers|Valet drop-offs|headrun-pilot · headrun · parking-a'
+---
+- launchApp:
+    permissions:
+      all: deny
+- runFlow: shared/signed-out.yaml
+- runFlow:
+    file: shared/start-duty.yaml
+    label: Sign in privately as the parking attendant
+- assertVisible: 'Parking lane'
+- assertVisible: 'headrun-pilot · headrun · parking-a'
+- assertVisible: 'Entry or exit'
+- assertNotVisible: 'Valet desk|Retrievals & handovers|Use campus pass'
+- scrollUntilVisible:
+    element: 'Check EV charging'
+    direction: DOWN
+- tapOn: 'Check EV charging'
+- scrollUntilVisible:
+    element: 'EV charging'
+    direction: UP
+- scrollUntilVisible:
+    element: 'No EV reservations for this facility\.'
+    direction: DOWN
+- scrollUntilVisible:
+    element: 'Refresh reservations'
+    direction: DOWN
+- scrollUntilVisible:
+    element: 'Refresh available slots'
+    direction: DOWN
+- assertNotVisible: 'Retrievals & handovers|Valet drop-offs'
+- runFlow: shared/hand-over.yaml
+
+- runFlow:
+    file: shared/start-duty.yaml
+    label: Sign in privately as the second employee on valet duty
+- assertVisible: 'Valet desk'
+- assertVisible: 'headrun-pilot · headrun · parking-a'
+- assertVisible: 'Retrievals & handovers'
+- assertNotVisible: 'Parking lane|Entry or exit|EV charging|Back to lane'
+- extendedWaitUntil:
+    visible: 'No requests on this page\. New assignments appear automatically\.'
+    timeout: 30000
+- scrollUntilVisible:
+    element: 'Valet drop-offs'
+    direction: DOWN
+- scrollUntilVisible:
+    element: 'No drop-offs waiting\.'
+    direction: DOWN
+- scrollUntilVisible:
+    element: 'Read plate'
+    direction: DOWN
+- tapOn: 'Read plate'
+- extendedWaitUntil:
+    visible: 'Test plate reading'
+    timeout: 30000
+- assertVisible: 'Confirm the vehicle at drop-off\. A parking attendant handles exit\.'
+- assertVisible: 'Entry'
+- assertNotVisible: 'Exit|Employee vehicle ID|Guest parking reference'
+- scrollUntilVisible:
+    element: 'Cancel reading'
+    direction: DOWN
+- tapOn: 'Cancel reading'
+- scrollUntilVisible:
+    element: 'No verified reading\. Confirm the vehicle and lane\.'
+    direction: UP
+- assertNotVisible: 'Clear vehicle|Take valet custody'
+- runFlow: shared/hand-over.yaml

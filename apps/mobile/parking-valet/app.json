@@ -1,0 +1,29 @@
+{
+  "expo": {
+    "name": "RMZ Parking Valet",
+    "slug": "rmz-parking-valet",
+    "scheme": "rmz-parking-valet",
+    "version": "0.1.0",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "bundleIdentifier": "dev.rmzcampus.parkingvalet",
+      "infoPlist": {
+        "CADisableMinimumFrameDurationOnPhone": true
+      }
+    },
+    "android": {
+      "package": "dev.rmzcampus.parkingvalet"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-dev-client"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

@@ -1,0 +1,67 @@
+# A04 · W-19 · PRD 14, 42 · one simulated, unclaimed Desk A delivery
+appId: dev.rmzcampus.deliveryrunner
+env:
+  PILOT_APP: dev.rmzcampus.deliveryrunner
+  PILOT_TITLE: Delivery Runner
+  COVER: Delivery shift locked
+  DUTY_ACTION: Sign in
+  HANDOVER: Hand over shift
+  WORK_UI: 'Your shift ID|staff-shift-.*|Outlet outlet-a|Hand over shift|Claim delivery|Destination|Desk A|Confirm pickup|Release job|Refresh queue|Order .*|Delivery .* · Version .*'
+---
+- launchApp:
+    permissions:
+      all: deny
+- runFlow: shared/signed-out.yaml
+- runFlow:
+    file: shared/start-duty.yaml
+    label: Sign in privately as the Outlet A runner
+- assertVisible: 'Runner'
+- assertVisible: 'staff-shift-[a-f0-9]{64}'
+- assertVisible: 'Outlet outlet-a'
+- assertVisible: 'headrun-pilot · headrun'
+- extendedWaitUntil:
+    visible: 'Ready for pickup'
+    timeout: 30000
+- scrollUntilVisible:
+    element: 'Collect from outlet-a\. Claim this job to see the desk\.'
+    direction: DOWN
+- scrollUntilVisible:
+    element: 'Claim delivery'
+    direction: DOWN
+- assertNotVisible: 'Desk A|Destination|Tower A · Floor 2|Confirm pickup|Release job|Delivered'
+- scrollUntilVisible:
+    element: 'Refresh queue'
+    direction: DOWN
+- assertNotVisible: 'Next available job'
+- scrollUntilVisible:
+    element: 'Claim delivery'
+    direction: UP
+- tapOn: 'Claim delivery'
+- scrollUntilVisible:
+    element: 'Delivery claimed\. Version [1-9][0-9]*'
+    direction: UP
+    timeout: 30000
+- scrollUntilVisible:
+    element: 'Desk A'
+    direction: DOWN
+- scrollUntilVisible:
+    element: 'Tower A · Floor 2'
+    direction: DOWN
+- scrollUntilVisible:
+    element: 'Confirm pickup'
+    direction: DOWN
+- assertNotVisible: 'Delivered|Accept custody'
+# Return the unpicked job to the outlet. Do not take or transfer custody.
+- scrollUntilVisible:
+    element: 'Release job'
+    direction: DOWN
+- tapOn: 'Release job'
+- scrollUntilVisible:
+    element: 'Job returned to the outlet queue\. Version [1-9][0-9]*'
+    direction: UP
+    timeout: 30000
+- scrollUntilVisible:
+    element: 'Claim delivery'
+    direction: DOWN
+- assertNotVisible: 'Desk A|Destination|Tower A · Floor 2|Confirm pickup|Release job'
+- runFlow: shared/hand-over.yaml

@@ -1,0 +1,17 @@
+{
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "channel": "facilities-dev"
+    },
+    "preview": {
+      "distribution": "internal",
+      "channel": "facilities-preview"
+    },
+    "production": {
+      "channel": "facilities-production",
+      "autoIncrement": true
+    }
+  }
+}

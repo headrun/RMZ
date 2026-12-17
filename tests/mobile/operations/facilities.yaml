@@ -1,0 +1,20 @@
+appId: dev.rmzcampus.facilities
+---
+# A05 · W-20 · unprovisioned maintenance tablet
+- launchApp
+- extendedWaitUntil:
+    visible: 'Shift locked'
+    timeout: 20000
+- assertVisible: 'This device needs setup\. Ask your shift lead to connect it to Facilities\.'
+- assertVisible: 'For an emergency, contact campus security directly\.'
+- assertNotVisible: 'Sign in for duty'
+- assertNotVisible: 'My repairs|Open jobs|Hand over'
+- assertNotVisible: 'Save progress|Attach repair proof|Close repair'
+- stopApp
+- launchApp
+- extendedWaitUntil:
+    visible: 'Shift locked'
+    timeout: 20000
+- assertNotVisible: 'Sign in for duty'
+- assertNotVisible: 'My repairs|Open jobs|Hand over'
+- assertNotVisible: 'Save progress|Attach repair proof|Close repair'

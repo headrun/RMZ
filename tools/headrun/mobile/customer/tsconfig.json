@@ -1,0 +1,4 @@
+{
+  "extends": "../../../../tsconfig.pilot.json",
+  "include": ["../customer.tsx", "./**/*.ts", "./**/*.tsx"]
+}

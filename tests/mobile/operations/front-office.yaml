@@ -1,0 +1,20 @@
+appId: dev.rmzcampus.frontoffice
+---
+# A06 · W-12, W-13 · unprovisioned lobby and reception tablet
+- launchApp
+- extendedWaitUntil:
+    visible: 'Desk locked'
+    timeout: 20000
+- assertVisible: 'This device is not connected to a desk\. Contact your shift lead\.'
+- assertVisible: 'For urgent help, contact campus security directly\.'
+- assertNotVisible: 'Sign in'
+- assertNotVisible: 'Reception|Lobby|End shift'
+- assertNotVisible: 'Scan visitor pass|Parcel custody|New parcel|Assign repair'
+- stopApp
+- launchApp
+- extendedWaitUntil:
+    visible: 'Desk locked'
+    timeout: 20000
+- assertNotVisible: 'Sign in'
+- assertNotVisible: 'Reception|Lobby|End shift'
+- assertNotVisible: 'Scan visitor pass|Parcel custody|New parcel|Assign repair'

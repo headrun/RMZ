@@ -1,0 +1,17 @@
+{
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "channel": "delivery-runner-dev"
+    },
+    "preview": {
+      "distribution": "internal",
+      "channel": "delivery-runner-preview"
+    },
+    "production": {
+      "channel": "delivery-runner-production",
+      "autoIncrement": true
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "expo": {
+    "name": "RMZ Front Office",
+    "slug": "rmz-front-office",
+    "scheme": "rmz-front-office",
+    "version": "0.1.0",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "bundleIdentifier": "dev.rmzcampus.frontoffice",
+      "infoPlist": {
+        "CADisableMinimumFrameDurationOnPhone": true
+      }
+    },
+    "android": {
+      "package": "dev.rmzcampus.frontoffice"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-dev-client"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

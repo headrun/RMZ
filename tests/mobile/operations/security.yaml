@@ -1,0 +1,20 @@
+appId: dev.rmzcampus.security
+---
+# A02 · W-14, W-15 · unprovisioned guard tablet
+- launchApp
+- extendedWaitUntil:
+    visible: 'Shift locked'
+    timeout: 20000
+- assertVisible: 'This tablet needs setup\. Ask your shift lead to connect it\.'
+- assertVisible: 'For urgent help, radio the control room or go to a staffed desk\.'
+- assertNotVisible: 'Sign in for shift'
+- assertNotVisible: 'Hand over'
+- assertNotVisible: 'Campus pass|Gate exceptions|Patrol round|SOS response'
+- stopApp
+- launchApp
+- extendedWaitUntil:
+    visible: 'Shift locked'
+    timeout: 20000
+- assertNotVisible: 'Sign in for shift'
+- assertNotVisible: 'Hand over'
+- assertNotVisible: 'Campus pass|Gate exceptions|Patrol round|SOS response'

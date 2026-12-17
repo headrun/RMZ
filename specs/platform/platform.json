@@ -1,0 +1,91 @@
+{
+  "version": "1.0.0",
+  "state": "proposed",
+  "normal": {
+    "backendRegions": ["asia-south1"],
+    "automaticRegionalFailover": false,
+    "directPublicIngress": false,
+    "active": {
+      "region": "asia-south1",
+      "readPercent": 100,
+      "writePercent": 100,
+      "warm": ["api-edge-bff", "identity-and-tenancy", "access-and-safety", "notifications", "visitors-and-parcels", "mobility", "payments-and-finance"],
+      "redis": {"tier": "STANDARD_HA", "gib": 2, "positiveAuthority": false}
+    },
+    "standby": {
+      "region": "asia-south2",
+      "readPercent": 0,
+      "writePercent": 0,
+      "warm": ["api-edge-bff", "identity-and-tenancy", "access-and-safety"],
+      "sqlPools": 0,
+      "publishers": 0,
+      "consumers": 0,
+      "jobs": 0,
+      "dispatch": false,
+      "redis": "bypass"
+    }
+  },
+  "gateway": "api-edge-bff",
+  "web": ["rmz-portal", "tenant-portal", "partner-portal", "visitor"],
+  "services": [
+    {"name": "identity-and-tenancy", "database": "identity_and_tenancy", "primary": "sql-a"},
+    {"name": "notifications", "database": "notifications", "primary": "sql-a"},
+    {"name": "access-and-safety", "database": "access_and_safety", "primary": "sql-a"},
+    {"name": "mobility", "database": "mobility", "primary": "sql-a"},
+    {"name": "visitors-and-parcels", "database": "visitors_and_parcels", "primary": "sql-a"},
+    {"name": "food-ordering", "database": "food_ordering", "primary": "sql-b"},
+    {"name": "runner-delivery", "database": "runner_delivery", "primary": "sql-b"},
+    {"name": "payments-and-finance", "database": "payments_and_finance", "primary": "sql-b"},
+    {"name": "content-and-community", "database": "content_and_community", "primary": "sql-b"},
+    {"name": "workplace-services", "database": "workplace_services", "primary": "sql-b"},
+    {"name": "bookings", "database": "bookings", "primary": "sql-b"},
+    {"name": "events", "database": "events", "primary": "sql-b"},
+    {"name": "reporting", "database": "reporting", "primary": "sql-b"}
+  ],
+  "sql": {
+    "primaries": ["sql-a", "sql-b"],
+    "engine": "POSTGRES_16",
+    "edition": "ENTERPRISE",
+    "privateOnly": true,
+    "shapePerNode": {"vcpu": 4, "ramGiB": 16, "ssdGiB": 256},
+    "perPrimary": {
+      "writerRegion": "asia-south1",
+      "synchronousStandby": "another-zone-in-writer-region",
+      "ordinaryAsyncReplicaRegion": "asia-south2",
+      "routineReadTarget": "writer"
+    }
+  },
+  "backups": {
+    "projectRole": "recovery",
+    "planRegion": "asia-south1",
+    "vaultRegion": "asia-south2",
+    "enhancedDailyInstances": ["sql-a", "sql-b"],
+    "retentionDays": 35,
+    "continuousPitrDaysInWriterRegion": 7,
+    "preChangeMinimumDays": 14,
+    "objectVersionDays": 30,
+    "scheduledLogicalExports": [],
+    "scheduledOffloadedExports": []
+  },
+  "analytics": {
+    "independentSubscriptions": ["native-bigquery", "rmz-consumer"],
+    "sourceReplayDays": 7,
+    "continuousDataflowWorkers": 0
+  },
+  "proposedTargets": {
+    "population": 200000,
+    "stressMultiplier": 1.5,
+    "p95AtMostMs": {"gate": 300, "routineRead": 500, "order": 1000, "booking": 1000},
+    "p95UnderMs": {"redisLookup": 2, "analyticsDelivery": 60000},
+    "monthlyAvailabilityPercent": 99.9,
+    "regionalRecoveryMinutes": {
+      "identityAndAccess": {"rto": 15, "rpo": 1},
+      "sos": {"rto": 15, "rpo": 1},
+      "parkingAndVisitors": {"rto": 30, "rpo": 5},
+      "paymentsAndFinance": {"rto": 30, "rpo": 1},
+      "foodAndBookings": {"rto": 60, "rpo": 5},
+      "administration": {"rto": 120, "rpo": 15},
+      "analyticsAndReporting": {"rto": 480, "rpo": 1440}
+    }
+  }
+}

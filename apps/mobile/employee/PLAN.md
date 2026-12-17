@@ -1,0 +1,9 @@
+# RMZ Employee app
+
+The [master plan](../../../docs/MASTER_PLAN.md#16-react-native-with-expo-and-shared-typescript) prioritises a returning employee’s home, campus pass and one live activity. Start in Priya Sharma’s synthetic Microsoft session at RMZ Ecoworld, Bengaluru. The demo uses one campus, one tenant and one employee. It has no authority to grant access, send invitations, bill, or alert responders.
+
+1. Use the shared campus theme, editorial photographs and press controls. Keep the QR on a solid white field with its quiet zone intact. Check labels in both transparency modes, press feedback under reduced motion and larger text on compact screens.
+2. Keep one-tap access to the pass and SOS. Use **Today** for upcoming tasks, **Campus** for service search and directions, **Activity** for upcoming and past items and **Me** for the employee account. Keep one detail host with keyboard, screen-reader, swipe and back handling. Preserve the previous selection across a visit to SOS.
+3. Exercise session reset, pass rotation, order progression without refresh, stale and duplicate action handling, and focus return. Compare rendered surfaces with the active tokens and review the result against the [day](../../../outputs/employee-design-study/boards/01-day.png) and [navigation](../../../outputs/employee-design-study/boards/04-navigation.png) design studies. Run strict checks and platform exports. Record physical-device checks separately.
+
+The working brief maps these interactions to PRD 5, 6, 10, 13, 18, 20, 30 and 37. Live integrations, production authentication, hardware acceptance, store releases and the five operational apps remain separate work. The design target is 8.33 ms per frame at 120 Hz or 16.67 ms at 60 Hz. Acceptance requires release builds on representative hardware.

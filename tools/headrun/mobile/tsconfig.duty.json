@@ -1,0 +1,7 @@
+{
+  "extends": "../../../tsconfig.pilot.json",
+  "include": [
+    "security.tsx", "parking-valet.tsx", "front-office.tsx",
+    "delivery-runner.tsx", "facilities.tsx", "facilitiesPhoto.native.ts", "duty/**/*"
+  ]
+}

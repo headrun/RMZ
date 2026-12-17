@@ -1,0 +1,17 @@
+{
+  "name": "@rmz/db-core",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@rmz/contracts": "workspace:*",
+    "pg": "8.23.1",
+    "@types/pg": "8.23.1",
+    "drizzle-orm": "0.45.4"
+  }
+}

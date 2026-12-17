@@ -1,0 +1,16 @@
+{
+  "name": "@rmz/employee-journeys",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@rmz/contracts": "workspace:*",
+    "@rmz/api-clients": "workspace:*",
+    "@rmz/query-hooks": "workspace:*"
+  }
+}

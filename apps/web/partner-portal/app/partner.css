@@ -1,0 +1,34 @@
+.partner .rmz-intro { align-items: end; }
+.partner-stack, .partner-form { display: grid; align-content: start; gap: var(--rmz-space-lg); }
+.partner-line { display: flex; justify-content: space-between; align-items: center; gap: var(--rmz-space-md); flex-wrap: wrap; }
+.partner-line strong { display: block; letter-spacing: -.022em; }
+.partner-line > div:has(.partner-label) { text-align: end; }
+.partner small, .partner-caption { color: var(--rmz-secondary-text); font-size: var(--rmz-detail-size); }
+.partner-label { font-size: var(--rmz-detail-size); color: var(--rmz-positive); font-weight: 650; }
+.partner-label[data-waiting="true"] { color: var(--rmz-pending); }
+.partner-choice { display: grid; gap: var(--rmz-space-xs); font-weight: 550; font-size: var(--rmz-detail-size); }
+.partner-choice select { cursor: pointer; }
+.partner-line .rmz-field { flex: 1 1 12rem; }
+.partner-form .rmz-grid { gap: var(--rmz-space-lg); grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); }
+.partner fieldset { margin: 0; padding: 0; border: 0; }
+.partner .partner-ticket {
+  border: 1px dashed var(--rmz-field-border);
+  border-radius: var(--rmz-radius-control);
+  background: var(--rmz-panel);
+  padding: var(--rmz-space-xl);
+}
+.partner-ticket h3 { font-size: clamp(1.25rem, 1rem + 1vw, 2rem); line-height: 1.25; margin-bottom: var(--rmz-space-sm); }
+.partner-review:focus { outline: .15rem solid var(--rmz-focus); outline-offset: .2rem; }
+@media (width < 36rem) {
+  .partner-nav .rmz-action[data-tone] { flex-grow: 1; }
+  .partner .rmz-intro .rmz-actions > * { width: 100%; }
+}
+
+.partner-door { display: flex; align-items: center; gap: var(--rmz-space-sm); min-height: 2.75rem; cursor: pointer; }
+.partner-door input { inline-size: 1.25rem; block-size: 1.25rem; accent-color: var(--rmz-positive); }
+.partner-door input:focus-visible { outline: .15rem solid var(--rmz-focus); outline-offset: .2rem; }
+.partner-details { display: grid; gap: var(--rmz-space-xs); min-width: 0; }
+.partner-counter { display: grid; gap: var(--rmz-space-md); flex: 1 0 100%; min-width: 0; }
+.partner-counter .rmz-action { justify-self: start; }
+.partner-counter input { font-variant-numeric: tabular-nums; letter-spacing: .18em; }
+.partner .partner-line > div { min-width: 0; overflow-wrap: anywhere; }

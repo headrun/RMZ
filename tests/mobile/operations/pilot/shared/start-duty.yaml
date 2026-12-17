@@ -1,0 +1,25 @@
+appId: ${PILOT_APP}
+---
+# Enter the assigned test email and its fresh code privately on this device.
+# Tap Verify and sign in. Leave the second, app-specific duty check to Maestro.
+- extendedWaitUntil:
+    visible: 'Headrun pilot · Simulated operations only'
+    timeout: 120000
+- extendedWaitUntil:
+    visible: 'Sign out'
+    timeout: 20000
+- assertVisible: '${COVER}'
+- assertNotVisible: 'Work email|Email code|Verify and sign in'
+# Named employees cannot pick a practice persona. No work before duty verification.
+- assertNotVisible: 'Parking|Valet|Valet B|Runner|Runner B|Reception|Reception B|Lobby manager'
+- assertNotVisible: '${WORK_UI}'
+- scrollUntilVisible:
+    element: '${DUTY_ACTION}'
+    direction: DOWN
+- tapOn:
+    text: '${DUTY_ACTION}'
+    enabled: true
+- extendedWaitUntil:
+    visible: '${HANDOVER}'
+    timeout: 30000
+- assertNotVisible: '${COVER}|Sign out'

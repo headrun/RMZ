@@ -1,0 +1,17 @@
+{
+  "name": "@rmz/api-edge-bff",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@rmz/contracts": "workspace:*",
+    "@rmz/auth-rbac": "workspace:*",
+    "@rmz/service-runtime": "workspace:*",
+    "fastify": "5.12.9"
+  }
+}

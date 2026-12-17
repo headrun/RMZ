@@ -1,0 +1,13 @@
+appId: ${PILOT_APP}
+---
+# A setup cover or a blocked cleanup screen is not a successful sign-out.
+- extendedWaitUntil:
+    visible: 'Work email'
+    timeout: 30000
+- assertVisible: '${PILOT_TITLE} · Headrun pilot'
+- assertVisible: 'Sign in for duty'
+- assertVisible:
+    text: 'Send sign-in code'
+    enabled: false
+- assertNotVisible: 'Email code|Verify and sign in|Sign out|Headrun pilot · Simulated operations only'
+- assertNotVisible: '${WORK_UI}'

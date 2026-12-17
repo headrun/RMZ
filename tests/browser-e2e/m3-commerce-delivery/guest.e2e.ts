@@ -1,0 +1,78 @@
+import { expect, fillSecret, test } from '../world.ts';
+import { invite, issueLink, perform, redeem, scan } from '../m4-guest-analytics-ui-audit/invitation.ts';
+import { act, button, checkCapture, click, orderRow, outlet } from './actions.ts';
+
+test.use({ members: true });
+test('PRD-13 · Invited guest checks a printed outlet reference, scans the QR and pays for one pickup without signup @phone', async ({ world }) => {
+  const { page: employee } = await world.login('customer');
+  const host = await world.employee(await world.admin());
+  const visit = await invite(host);
+  const { guest, itinerary } = await redeem(world, await issueLink(host));
+  const { page: partner } = await world.login('partner', { device: 'phone' });
+  await partner.getByText('Show guest menu QR', { exact: true }).click();
+  const reference = await partner.getByText('headrun-pilot/outlet-a', { exact: true }).innerText();
+  const image = partner.getByRole('img', { name: 'Outlet QR for guest pickup' });
+  await expect(image).toBeVisible();
+  await click(guest, 'Enter outlet reference');
+  const entry = guest.getByLabel('Outlet reference', { exact: true });
+  await entry.fill('another-campus/' + outlet);
+  await click(guest, 'Open outlet menu');
+  await expect(guest.getByText(/This outlet could not be verified for your visit/)).toBeVisible();
+  await expect(guest.getByText('Filter coffee')).toHaveCount(0);
+  await entry.fill(reference);
+  const preview = await perform(guest, 'getOutletMenu', () => click(guest, 'Open outlet menu'));
+  await expect(guest.getByText(/Browse the menu now/)).toBeVisible();
+  await expect(guest.getByText('Filter coffee')).toBeVisible();
+  await expect(button(guest, 'Review pickup')).toHaveCount(0);
+  await click(employee, 'Food');
+  const menu = await act(employee, 'getOutletMenu', outlet, 'View menu for Courtyard Café');
+  const matchingMenu = { outletId: outlet, version: menu.version, items: menu.items };
+  expect(preview).toMatchObject(matchingMenu);
+
+  await click(guest, 'Visit');
+  const { page: desk } = await world.login('front-office');
+  const arrival = await perform(desk, 'checkInVisitor', () => scan(guest, desk, 'Scan visitor pass'));
+  expect(arrival).toMatchObject({ id: visit.id, memberId: itinerary.memberId });
+  await expect(guest.getByRole('region', { name: 'On campus' }).getByRole('status')).toHaveText('Checked in.');
+  const buffer = await image.screenshot();
+  try {
+    const live = await perform(guest, 'getOutletMenu', async () => {
+      const [picker] = await Promise.all([guest.waitForEvent('filechooser'), click(guest, 'Scan outlet QR')]);
+      await picker.setFiles({ name: 'outlet.png', mimeType: 'image/png', buffer });
+    });
+    expect(live).toMatchObject(matchingMenu);
+  } finally { buffer.fill(0); }
+  await click(guest, 'Add one Filter coffee');
+  const quote = await perform(guest, 'quoteFoodCart', () => click(guest, 'Review pickup'));
+  expect(quote).toMatchObject({ grossPaise: 6000, menuVersion: menu.version });
+  await expect(button(guest, /desk delivery|cash on delivery/i)).toHaveCount(0);
+  const order = await perform(guest, 'placeFoodOrder', () => click(guest, 'Place pickup order'));
+  expect(order).toMatchObject({ outletId: outlet, fulfilment: 'PICKUP', grossPaise: quote.grossPaise, status: 'AWAITING_FUNDING' });
+  await click(partner, 'Orders');
+  const row = orderRow(partner, order.orderId);
+  await expect(row.getByText('Awaiting funding', { exact: true })).toBeVisible();
+  await expect(row.getByRole('button')).toHaveCount(0);
+  await expect(button(guest, 'Review payment methods')).toBeEnabled();
+  const intent = await perform(guest, 'createPaymentIntent', () => click(guest, 'Review payment methods'));
+  expect(intent).toMatchObject({ sourceId: order.orderId, sourceType: 'FOOD', cashDuePaise: 6000 });
+  await expect(button(guest, /^Pay by /)).toHaveCount(2);
+  await expect(button(guest, 'Pay by card')).toBeVisible();
+  await world.scenario('payment', intent.obligationId, 'PENDING');
+  const payment = await perform(guest, 'startPaymentAttempt', () => click(guest, 'Pay by UPI'));
+  expect(payment).toMatchObject({ obligationId: intent.obligationId, attempt: { method: 'UPI', amountPaise: 6000 } });
+  await expect(guest.getByText(/Waiting for payment confirmation/)).toBeVisible();
+  await expect(button(guest, 'Show pickup code')).toHaveCount(0);
+  await world.scenario('payment', intent.obligationId, 'CAPTURED');
+  await expect(guest.getByText(/Ready for pickup/)).toBeVisible();
+  await expect(row.getByText('Ready', { exact: true })).toBeVisible();
+  await click(partner, 'Verify pickup for ' + order.orderId);
+  await click(guest, 'Show pickup code');
+  const code = await guest.getByLabel('pickup code', { exact: true }).innerText();
+  await click(guest, 'Hide pickup code');
+  await fillSecret(partner.getByLabel('Pickup code for ' + order.orderId), code);
+  const collected = await act(partner, 'redeemFoodPickup', order.orderId, 'Confirm pickup');
+  expect(collected).toMatchObject({ orderId: order.orderId, status: 'COLLECTED' });
+  await expect(guest.getByText('Collected. The pickup code has expired.')).toBeVisible();
+  await expect(button(guest, 'Show pickup code')).toHaveCount(0);
+  await checkCapture(world, intent.obligationId, payment.attempt.attemptId, 6000);
+});

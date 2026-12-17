@@ -1,0 +1,71 @@
+# A05 · W-20 · PRD 22, 42 · Tower A technician after the A06 assignment
+appId: dev.rmzcampus.facilities
+env:
+  PILOT_APP: dev.rmzcampus.facilities
+  PILOT_TITLE: Facilities
+  COVER: Shift locked
+  DUTY_ACTION: Sign in for duty
+  HANDOVER: Hand over
+  WORK_UI: 'Hand over|My repairs|Open jobs|Pilot lamp check|Open Pilot lamp check.*|Progress notes|Lamp inspected|Save progress|Attach repair proof|Close repair|headrun-pilot · headrun · tower-a'
+---
+- launchApp:
+    permissions:
+      all: deny
+- runFlow: shared/signed-out.yaml
+- runFlow:
+    file: shared/start-duty.yaml
+    label: Sign in privately as the assigned Tower A technician
+- assertVisible: 'headrun-pilot · headrun · tower-a'
+- assertVisible: 'Repair evidence uses a sample photo\. No photo is uploaded\.'
+- assertVisible: 'My repairs'
+- assertVisible: 'Open jobs'
+- assertNotVisible: 'Tower overview|Assign repair'
+- extendedWaitUntil:
+    visible: 'Open Pilot lamp check, room-a, Normal priority, Assigned(, overdue)?'
+    timeout: 30000
+- tapOn: 'Open Pilot lamp check, room-a, Normal priority, Assigned(, overdue)?'
+- extendedWaitUntil:
+    visible: 'tower-a · room-a'
+    timeout: 30000
+- assertVisible: 'Inspect sample lamp'
+- assertVisible: 'Start this repair'
+- assertNotVisible: 'Close repair|Attach repair proof|Upload a work photo'
+- assertVisible:
+    text: 'Save progress'
+    enabled: false
+# Use the editable field below the static label, with synthetic text only.
+- tapOn:
+    text: 'Progress notes'
+    index: 1
+- inputText: 'Lamp inspected'
+- hideKeyboard
+- tapOn:
+    text: 'Save progress'
+    enabled: true
+- extendedWaitUntil:
+    visible: 'Progress saved\.'
+    timeout: 30000
+- assertVisible: 'Last progress update'
+- assertVisible: 'Lamp inspected'
+- scrollUntilVisible:
+    element: 'Attach repair proof'
+    direction: DOWN
+- assertNotVisible: 'Upload a work photo'
+- tapOn: 'Attach repair proof'
+- extendedWaitUntil:
+    visible: 'Replace proof'
+    timeout: 30000
+- scrollUntilVisible:
+    element: 'Proof attached\. The repair is still open\.'
+    direction: DOWN
+- scrollUntilVisible:
+    element: 'Repair evidence · Simulated photo'
+    direction: DOWN
+- scrollUntilVisible:
+    element: 'Close repair'
+    direction: DOWN
+- assertVisible:
+    text: 'Close repair'
+    enabled: false
+- assertNotVisible: 'Repair closed'
+- runFlow: shared/hand-over.yaml

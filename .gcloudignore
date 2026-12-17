@@ -1,0 +1,14 @@
+.gcloudignore
+.git
+#!include:.gitignore
+.local/
+config/local/
+internal/
+outputs/
+**/.env
+**/.env.*
+**/*.p8
+**/*.p12
+**/*.mobileprovision
+**/*.jks
+**/*.keystore

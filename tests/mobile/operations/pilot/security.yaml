@@ -1,0 +1,63 @@
+# A02 · W-14, W-15 · PRD 30, 42 · fresh guard round at gate-a
+appId: dev.rmzcampus.security
+env:
+  PILOT_APP: dev.rmzcampus.security
+  PILOT_TITLE: Security
+  COVER: Shift locked
+  DUTY_ACTION: Sign in for shift
+  HANDOVER: Hand over
+  WORK_UI: 'gate-a|Guard · .*|Hand over|Gate exceptions|Campus pass|SOS response|Patrol round|Verify stop .*|Checkpoint recorded .*'
+---
+- launchApp:
+    permissions:
+      all: deny
+- runFlow: shared/signed-out.yaml
+- runFlow:
+    file: shared/start-duty.yaml
+    label: Sign in privately as the assigned Gate A guard
+- assertVisible: 'gate-a'
+- assertVisible: 'Guard · headrun · headrun-pilot · Shift staff-shift-[a-f0-9]{64}'
+- assertVisible: 'QR scanning is unavailable on this device\.'
+- scrollUntilVisible:
+    element: 'Test SOS only\. No emergency responders will be dispatched\.'
+    direction: DOWN
+- extendedWaitUntil:
+    visible: 'No active calls for this shift\.'
+    timeout: 30000
+- scrollUntilVisible:
+    element: 'Reader unavailable\. Use the staffed desk for verification\.'
+    direction: DOWN
+- assertNotVisible: 'Scan campus pass|Simulate entry|Simulate exit'
+# The guard panels may be stacked or side by side. Start from the post again.
+- scrollUntilVisible:
+    element: 'gate-a'
+    direction: UP
+- scrollUntilVisible:
+    element: 'Checkpoint verification is simulated\. No physical visit is verified\.'
+    direction: DOWN
+- scrollUntilVisible:
+    element: '2 stops remaining'
+    direction: DOWN
+- scrollUntilVisible:
+    element:
+      text: 'Verify stop north-a'
+      enabled: true
+    direction: DOWN
+- tapOn: 'Verify stop north-a'
+- extendedWaitUntil:
+    notVisible: 'Verify stop north-a'
+    timeout: 30000
+- scrollUntilVisible:
+    element: 'Patrol round'
+    direction: UP
+- scrollUntilVisible:
+    element: 'Checkpoint recorded · Version [1-9][0-9]*'
+    direction: DOWN
+- scrollUntilVisible:
+    element: '1 stop remaining'
+    direction: DOWN
+- scrollUntilVisible:
+    element: 'Verify stop lobby-a'
+    direction: DOWN
+- assertNotVisible: 'Verify stop north-a'
+- runFlow: shared/hand-over.yaml
